@@ -19,7 +19,6 @@ export const services: Service[] = [
   {
     id: "licenciamento",
     name: "Licenciamento Ambiental",
-    summary: "Estudos, licenças e processos junto aos órgãos ambientais.",
     paragraphs: [
       "O Licenciamento Ambiental é uma exigência legal a que estão sujeitos todos os empreendimentos ou atividades que empregam recursos naturais ou que podem causar algum tipo de poluição ou degradação.",
       "É um procedimento administrativo pelo qual é autorizada a localização, instalação, ampliação e operação de empreendimentos e atividades, através da avaliação do órgão fiscalizador. Esta análise se dá pela apresentação de projetos e estudos que atestam as medidas tomadas para proteção do meio ambiente.",
@@ -111,7 +110,6 @@ export const services: Service[] = [
   {
     id: "sistema-de-gestao",
     name: "Sistema de Gestão",
-    summary: "Gestão ambiental e de qualidade, com base na ISO 14001.",
     paragraphs: [
       "Oferecemos serviços voltados para a certificação com base na ISO 14001, com sistemas de gestão ambiental personalizados. O Sistema de Gestão Ambiental (SGA) é um conjunto de procedimentos e controles que visam identificar e monitorar os aspectos e impactos ambientais provenientes de um processo produtivo, serviços ou atividades.",
       "Também podemos padronizar os processos e controles através do Sistema de Gestão de Qualidade (SGQ), que viabiliza medir a eficiência e verificar a eficácia das ações tomadas, com foco específico na satisfação do cliente e na melhoria contínua dos processos.",
@@ -137,7 +135,6 @@ export const services: Service[] = [
   {
     id: "efluentes",
     name: "Gestão de Efluentes",
-    summary: "Tratamento, lançamento e reuso de efluentes líquidos.",
     paragraphs: [
       "A adoção de medidas que viabilizem o lançamento de resíduos líquidos na rede pública de esgoto ou em corpos d'água receptores reforça a responsabilidade socioambiental da organização, além de garantir o seu cumprimento legal.",
       "O tratamento ideal para cada tipo de efluente é indicado de acordo com a carga poluidora e presença de contaminantes. A In Natura realiza visitas técnicas e desenvolve projetos aplicados às necessidades específicas de seus clientes, sempre priorizando o melhor custo-benefício.",
@@ -163,7 +160,6 @@ export const services: Service[] = [
   {
     id: "emissoes",
     name: "Controle de Emissões Atmosféricas",
-    summary: "Diagnóstico, monitoramento e mitigação de emissões.",
     paragraphs: [
       "Controlar as emissões de poluentes atmosféricos representa uma atitude de cooperação para minimização do aquecimento global, além de poder contribuir com a redução dos efeitos das chuvas ácidas e de impactos à camada de ozônio, fenômenos que hoje ameaçam a qualidade de vida no planeta.",
       "A In Natura pode elaborar um plano de controle de emissões gasosas para sua empresa. Para tal, realizamos um diagnóstico inicial para identificar as fontes geradoras e a composição físico-química dos poluentes atmosféricos. Este diagnóstico fomenta o planejamento das ações que visam minimizar e controlar o impacto das emissões atmosféricas no meio ambiente, na saúde dos colaboradores e na comunidade externa.",
@@ -199,7 +195,6 @@ export const services: Service[] = [
   {
     id: "residuos-solidos",
     name: "Gestão de Resíduos Sólidos",
-    summary: "Da classificação à destinação final, dentro da lei.",
     paragraphs: [
       "A Gestão de Resíduos Sólidos tem por objetivo fornecer subsídios para identificação, armazenamento, transporte interno e externo e destinação final seguros, atendendo a todos os requisitos legais.",
       "A ação precisa da In Natura identifica as propriedades de cada resíduo, impedindo a contaminação do meio ambiente e garantindo a segurança dos colaboradores. Através da análise da atividade e seus processos produtivos, propõem-se a não geração, a redução, a reutilização, a reciclagem e, quando necessário, o descarte de forma correta, com tecnologia apropriada e em local devidamente licenciado.",
@@ -236,7 +231,6 @@ export const services: Service[] = [
   {
     id: "topografia",
     name: "Topografia, Cartografia e Geodésia",
-    summary: "Levantamentos de campo com bases georreferenciadas.",
     paragraphs: [
       "A In Natura Soluções Ambientais possui serviços técnicos especializados em obter resultados precisos para a implantação de novos empreendimentos.",
       "Contamos com equipamentos de alta precisão, equipe especializada e as mais atualizadas bases georreferenciadas. São esses os fatores que garantem o compromisso da In Natura com a qualidade dos serviços de geoprocessamento, cartografia, topografia e geodésia.",
@@ -285,7 +279,6 @@ export const services: Service[] = [
   {
     id: "socioambiental",
     name: "Socioambiental",
-    summary: "Relação do empreendimento com a comunidade.",
     paragraphs: [
       "A responsabilidade social tem se tornado estratégica para o desenvolvimento sustentável, sendo fundamental uma gestão eficaz no ambiente onde novos projetos serão desenvolvidos.",
       "Possuir uma gestão ética, transparente e respeitando a legislação garante um bom relacionamento com a comunidade, de maneira a conciliar o empreendimento com todas as partes envolvidas.",
@@ -329,7 +322,6 @@ export const services: Service[] = [
   {
     id: "geologia",
     name: "Geologia e Meio Físico",
-    summary: "Solo, água subterrânea e áreas contaminadas.",
     paragraphs: [
       "A geologia ambiental engloba diversas ferramentas capazes de analisar e planejar a ocupação das áreas direta e indiretamente afetadas pelo empreendimento, levantando riscos e minimizando os impactos ao ambiente.",
     ],

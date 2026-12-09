@@ -27,7 +27,6 @@ export type ServiceGroup = { title: string; items: ServiceItem[] };
 export type Service = {
   id: ServiceId;
   name: string;
-  summary: string;
   paragraphs: string[];
   groups: ServiceGroup[];
 };

@@ -6,22 +6,14 @@ type Props = { service: Service; onQuote: () => void };
 
 export function ServiceDetail({ service, onQuote }: Props) {
   return (
-    <div className="pt-2 pb-8 lg:p-10 xl:p-12">
-      <p
-        aria-hidden="true"
-        className="hidden font-display text-[clamp(1.8rem,1.35rem+1.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-green-900 lg:block"
-      >
-        {service.name}
-      </p>
-      <div className="flex flex-col gap-4 lg:mt-5">
+    <div className="pt-1 pb-9">
+      <div className="flex flex-col gap-4">
         {service.paragraphs.map((paragraph) => (
-          <Text key={paragraph} className="max-w-[68ch]">
-            {paragraph}
-          </Text>
+          <Text key={paragraph}>{paragraph}</Text>
         ))}
       </div>
       {service.groups.map((group) => (
-        <div key={group.title} className="mt-8">
+        <div key={group.title} className="mt-7">
           <h4 className="font-display text-sub font-semibold text-green-900">{group.title}</h4>
           <ul className="mt-3 gap-x-10 sm:columns-2">
             {group.items.map((item) => (
@@ -31,7 +23,7 @@ export function ServiceDetail({ service, onQuote }: Props) {
               >
                 <span
                   aria-hidden="true"
-                  className="mt-[0.35em] size-2 shrink-0 rounded-[2px] bg-green-500"
+                  className="mt-[0.4em] size-2 shrink-0 rounded-[2px] bg-green-500"
                 />
                 {item.label}
               </li>
@@ -44,7 +36,7 @@ export function ServiceDetail({ service, onQuote }: Props) {
         size="lg"
         href="#simulador"
         onClick={onQuote}
-        className="mt-9 w-full sm:w-auto"
+        className="mt-8 w-full sm:w-auto"
       >
         Simular orçamento
       </Button>

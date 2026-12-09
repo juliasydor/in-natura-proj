@@ -1,16 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Container } from "@/components/atoms/Container";
 import { SectionHeader } from "@/components/molecules/SectionHeader";
 import { SegmentFilter } from "@/components/molecules/SegmentFilter";
-import { ServiceDetail } from "@/components/molecules/ServiceDetail";
-import { ServiceListItem } from "@/components/molecules/ServiceListItem";
+import { ServiceRow } from "@/components/molecules/ServiceRow";
 import { headings } from "@/content/home";
 import { segments } from "@/content/segments";
-import { services } from "@/content/services";
-import type { ServiceId } from "@/content/types";
-import { HEADER_OFFSET, scrollToTarget } from "@/lib/scroll";
+import { servicesFor } from "@/lib/services";
 import { useServicesFilter, type ServicesFilter } from "@/store/services-filter";
 import { useSimulator } from "@/store/simulator";
 
@@ -19,88 +16,50 @@ const options: { id: ServicesFilter; label: string }[] = [
   ...segments.map(({ id, name }) => ({ id, label: name })),
 ];
 
-const countItems = (service: (typeof services)[number]) =>
-  service.groups.reduce((total, group) => total + group.items.length, 0);
-
-/** Só os subitens do segmento; serviços que ficam sem nenhum saem da lista. */
-function filterServices(filter: ServicesFilter) {
-  if (filter === "todos") return services;
-  return services
-    .map((service) => ({
-      ...service,
-      groups: service.groups
-        .map((group) => ({
-          ...group,
-          items: group.items.filter((item) => item.segments.includes(filter)),
-        }))
-        .filter((group) => group.items.length > 0),
-    }))
-    .filter((service) => service.groups.length > 0);
-}
-
-/** Uma marcação para dois formatos: acordeão no celular, lista e detalhe no desktop. */
+/** Título e filtro de um lado; do outro, um cartão com os serviços que abrem no "+". */
 export function ServicesExplorer() {
   const { segment, setSegment } = useServicesFilter();
   const startWithSegment = useSimulator((state) => state.startWithSegment);
-  const [selected, setSelected] = useState<ServiceId>(services[0].id);
-  const [collapsed, setCollapsed] = useState(false);
-
-  const visible = useMemo(() => filterServices(segment), [segment]);
-  const active = visible.some((service) => service.id === selected) ? selected : visible[0].id;
-
-  const select = (id: ServiceId, button: HTMLButtonElement) => {
-    const wide = window.matchMedia("(min-width: 64rem)").matches;
-    setCollapsed(!wide && id === active && !collapsed);
-    setSelected(id);
-    // No acordeão, fechar o item de cima pode empurrar o cabeçalho tocado para fora da tela.
-    requestAnimationFrame(() => {
-      if (button.getBoundingClientRect().top < HEADER_OFFSET) scrollToTarget(button);
-    });
-  };
+  const visible = useMemo(() => servicesFor(segment), [segment]);
 
   return (
-    <section id="servicos" aria-labelledby="servicos-titulo" className="pb-24 sm:pb-32">
-      <Container>
-        <SectionHeader id="servicos-titulo" {...headings.services} />
-        <SegmentFilter
-          label="Filtrar serviços por segmento"
-          options={options}
-          value={segment}
-          onChange={setSegment}
-          className="mt-8"
-        />
-        <div
-          className="mt-10 border-b border-line lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:border-b-0"
-          style={{ gridTemplateRows: `repeat(${visible.length}, auto) 1fr` }}
-        >
-          {visible.map((service) => {
-            const open = service.id === active;
-            return (
-              <div key={service.id} className="lg:contents">
-                <ServiceListItem
-                  id={service.id}
-                  name={service.name}
-                  summary={service.summary}
-                  count={countItems(service)}
-                  open={open && !collapsed}
-                  onSelect={(button) => select(service.id, button)}
-                />
-                <div
-                  id={`painel-${service.id}`}
-                  role="region"
-                  aria-labelledby={`servico-${service.id}`}
-                  hidden={!open || collapsed}
-                  className="lg:col-start-2 lg:row-[1/-1] lg:animate-[surgir_.35s_var(--ease-out-soft)] lg:rounded-3xl lg:bg-green-50"
-                >
-                  <ServiceDetail
-                    service={service}
-                    onQuote={() => segment !== "todos" && startWithSegment(segment)}
-                  />
-                </div>
-              </div>
-            );
-          })}
+    <section
+      id="servicos"
+      aria-labelledby="servicos-titulo"
+      className="bg-green-50 py-20 sm:py-28 lg:py-32"
+    >
+      <Container className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16 xl:gap-24">
+        <div className="max-lg:contents lg:sticky lg:top-32 lg:self-start">
+          <div>
+            <SectionHeader id="servicos-titulo" {...headings.services} />
+            <SegmentFilter
+              label="Filtrar serviços por segmento"
+              options={options}
+              value={segment}
+              onChange={setSegment}
+              className="mt-8"
+            />
+          </div>
+          <p className="text-small text-muted max-lg:order-last lg:mt-8">
+            Não encontrou o que precisa?{" "}
+            <a
+              href="#contato"
+              className="inline-block font-semibold text-green-700 underline decoration-green-500/60 decoration-1 underline-offset-4 hover:decoration-green-700"
+            >
+              Fale com a In Natura
+            </a>
+          </p>
         </div>
+        <ul className="relative self-start rounded-2xl bg-white px-5 py-3 shadow-[0_30px_70px_-30px_rgb(18_48_13/0.28)] before:absolute before:top-0 before:left-5 before:h-1 before:w-16 before:bg-orange-500 sm:px-10 sm:before:left-10">
+          {visible.map((service) => (
+            <li key={service.id} className="border-t border-line first:border-t-0">
+              <ServiceRow
+                service={service}
+                onQuote={() => segment !== "todos" && startWithSegment(segment)}
+              />
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

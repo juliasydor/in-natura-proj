@@ -26,7 +26,7 @@ export function SegmentFilter<T extends string>({
           type="button"
           aria-pressed={option.id === value}
           onClick={() => onChange(option.id)}
-          className="min-h-11 rounded-full border border-green-700/30 px-4 font-display font-medium text-green-900 transition-colors duration-200 hover:border-green-700 hover:bg-green-50 focus-visible:rounded-full aria-pressed:border-green-700 aria-pressed:bg-green-700 aria-pressed:text-white"
+          className="min-h-11 rounded-full border border-green-700/30 bg-white px-4 font-display font-medium text-green-900 transition-colors duration-200 hover:border-green-700 hover:bg-green-50 focus-visible:rounded-full aria-pressed:border-green-700 aria-pressed:bg-green-700 aria-pressed:text-white"
         >
           {option.label}
         </button>

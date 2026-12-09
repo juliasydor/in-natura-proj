@@ -31,8 +31,8 @@ export const headings = {
   specialties: { title: "Uma equipe multidisciplinar, 16 especialidades" },
   team: { title: "Time In Natura" },
   services: {
-    title: "Serviços",
-    text: "Filtre pelo seu segmento e abra cada serviço para ver tudo o que ele inclui.",
+    title: "Serviços para cada etapa do seu projeto",
+    text: "Filtre pelo seu segmento e abra um serviço para ver tudo o que ele inclui.",
   },
   simulator: {
     title: "Descubra o que o seu projeto precisa",
