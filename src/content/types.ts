@@ -51,6 +51,8 @@ export type CaseHighlight = { value: string; label: string };
 export type Case = {
   id: string;
   client: string;
+  /** Publicação no site, em data ISO (aaaa-mm-dd). */
+  date: string;
   place: string;
   service: string;
   summary: string;

@@ -1,14 +1,17 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { longDate } from "@/lib/date";
 import { about } from "./about";
 import { cases } from "./cases";
 import { clients } from "./clients";
 import { posts } from "./posts";
 import { segments } from "./segments";
-import { allItems, itemById, services } from "./services";
+import { allItems, itemById, itemLabel, services } from "./services";
 import { needs } from "./simulator";
 import { stats } from "./stats";
 import { team } from "./team";
+
+const inventory = readFileSync("docs/conteudo/inventario-site-atual.md", "utf8");
 
 describe("conteúdo", () => {
   it("tem ids de subitens únicos", () => {
@@ -65,5 +68,32 @@ describe("conteúdo", () => {
   it("lista os posts do mais recente para o mais antigo", () => {
     const dates = posts.map((post) => post.date);
     expect(dates).toEqual([...dates].sort().reverse());
+  });
+
+  // Os artigos já estão corretos no site atual: entram sem revisão de texto.
+  it("mantém título, data e resumo dos artigos como estão no site", () => {
+    const rows = [...inventory.matchAll(/^\| (\d\d)\/(\d\d)\/(\d{4}) \| (.+?) \| (https\S+) \|/gm)];
+    expect(rows).toHaveLength(12);
+    for (const [, day, month, year, title, url] of rows) {
+      const post = posts.find((entry) => entry.url === url);
+      expect(post).toMatchObject({ title, date: `${year}-${month}-${day}` });
+      expect(inventory).toContain(post!.excerpt.replace(/[“”]/g, '"'));
+    }
+  });
+
+  it("mantém a data de publicação de cada case", () => {
+    const published = [...inventory.matchAll(/^### (.+) — publicado em (.+)$/gm)];
+    expect(published).toHaveLength(4);
+    for (const [, client, date] of published) {
+      expect(longDate(cases.find((item) => item.client === client)!.date)).toBe(date);
+    }
+  });
+
+  it("não muda o sentido do texto oficial", () => {
+    const ccr = cases.find((item) => item.id === "ccr")!;
+    expect(ccr.deliverables.map((item) => item.text)).toContain(
+      "Apresentação de relatório mensal específico para cada empreendimento em obra de duplicação / LI emitida",
+    );
+    expect(itemLabel("acompanhamento")).toBe("Acompanhamento ambiental");
   });
 });

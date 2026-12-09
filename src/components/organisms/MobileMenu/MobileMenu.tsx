@@ -1,11 +1,12 @@
 "use client";
 
 import { X } from "lucide-react";
-import type { RefObject } from "react";
+import { useEffect, type RefObject } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Logo } from "@/components/atoms/Logo";
 import { WhatsAppIcon } from "@/components/atoms/WhatsAppIcon";
 import { NavLinks } from "@/components/molecules/NavLinks";
+import { WIDE } from "@/hooks/useMediaQuery";
 import { whatsappLink } from "@/lib/whatsapp";
 
 type Props = {
@@ -16,6 +17,14 @@ type Props = {
 
 /** Menu em tela cheia. O <dialog> nativo prende o foco e fecha com Esc. */
 export function MobileMenu({ ref, active, onClose }: Props) {
+  // Ao girar um tablet o menu sai de cena; aberto, ele deixaria a página inteira travada.
+  useEffect(() => {
+    const list = window.matchMedia(WIDE);
+    const closeWhenWide = () => list.matches && onClose();
+    list.addEventListener("change", closeWhenWide);
+    return () => list.removeEventListener("change", closeWhenWide);
+  }, [onClose]);
+
   return (
     <dialog
       ref={ref}

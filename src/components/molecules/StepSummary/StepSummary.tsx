@@ -33,7 +33,7 @@ export function StepSummary() {
 
   return (
     <>
-      <LeadSummary editable />
+      <LeadSummary editable={status !== "sending"} />
       {status === "error" && (
         <p role="alert" className="mt-5 font-medium text-[#b3261e]">
           A solicitação não foi enviada. Confira sua conexão e tente de novo.

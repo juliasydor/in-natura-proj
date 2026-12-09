@@ -13,6 +13,8 @@ type Props = {
   /** Fora da tela, a cena para de desenhar. */
   active: boolean;
   compact: boolean;
+  /** A cena vai desenhar o primeiro quadro. */
+  onReady: () => void;
   onFail: () => void;
 };
 
@@ -25,10 +27,13 @@ function ContextGuard({ onFail }: Pick<Props, "onFail">) {
   return null;
 }
 
-export function TerrainCanvas({ active, compact, onFail }: Props) {
+export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
   const [maxDpr, setMaxDpr] = useState(1.75);
   const [warm, setWarm] = useState(false);
-  const start = useCallback(() => setWarm(true), []);
+  const start = useCallback(() => {
+    setWarm(true);
+    onReady();
+  }, [onReady]);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
   const labels = useMemo(() => sceneLabels(compact), [compact]);
 

@@ -344,7 +344,7 @@ export const services: Service[] = [
             "acompanhamento",
             "Acompanhamento ambiental e assessoria ambiental",
             ALL,
-            "Acompanhamento ambiental de obras",
+            "Acompanhamento ambiental",
           ),
           item(
             "hidrogeologia",

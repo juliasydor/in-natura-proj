@@ -92,6 +92,7 @@ export function QuoteSimulator() {
               <AnimatePresence mode="wait" initial={false} custom={direction}>
                 <m.div
                   key={step}
+                  data-reveal
                   custom={direction}
                   variants={slide}
                   initial="enter"

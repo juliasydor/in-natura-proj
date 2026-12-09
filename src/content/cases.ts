@@ -5,6 +5,7 @@ export const cases: Case[] = [
   {
     id: "copel",
     client: "COPEL",
+    date: "2019-08-09",
     place: "Subestação Cerquilho III",
     service: "Monitoramento ambiental",
     summary:
@@ -40,6 +41,7 @@ export const cases: Case[] = [
   {
     id: "porto-de-imbituba",
     client: "Porto de Imbituba",
+    date: "2019-08-05",
     place: "Imbituba, SC",
     service: "Emissões atmosféricas",
     summary:
@@ -79,6 +81,7 @@ export const cases: Case[] = [
   {
     id: "aeroporto-santos-dumont",
     client: "Aeroporto Santos Dumont",
+    date: "2019-08-04",
     place: "Rio de Janeiro, RJ",
     service: "Auditoria ambiental",
     summary: "Auditoria ambiental de acompanhamento em um dos principais aeroportos do país.",
@@ -111,6 +114,7 @@ export const cases: Case[] = [
   {
     id: "ccr",
     client: "CCR",
+    date: "2019-08-02",
     place: "BR-277, BR-376, PR-151 e BR-373",
     service: "Monitoramento de obras",
     summary:
@@ -124,11 +128,11 @@ export const cases: Case[] = [
       { text: "Vistoria mensal em cada obra de duplicação" },
       { text: "Elaboração de fichas de ocorrências" },
       {
-        text: "Apresentação de relatório mensal específico para cada empreendimento em obra de duplicação com LI emitida",
+        text: "Apresentação de relatório mensal específico para cada empreendimento em obra de duplicação / LI emitida",
       },
       { text: "Relatórios de requerimento de Licença de Operação" },
       {
-        text: "Relatórios para obtenção de autorizações ambientais e florestais para pequenas intervenções, tais como áreas de apoio (bota-fora e jazidas), correções de erosões e sistemas de drenagem",
+        text: "Relatórios para obtenção de autorizações ambientais/florestais para pequenas intervenções, tais como áreas de apoio (bota-fora e jazidas), correções de erosões e sistemas de drenagem",
       },
       {
         text: "Execução dos serviços de consultoria técnica ambiental (amostragem in situ e elaboração de relatórios) para análise da qualidade de água em corpos hídricos localizados na região das obras de duplicação da Rodovia do Café (BR-376), do km 232+400 ao km 244+000, em atendimento às condicionantes da LI",

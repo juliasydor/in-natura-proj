@@ -25,7 +25,7 @@ export function CaseCard({ item, onOpen }: Props) {
               type="button"
               onClick={onOpen}
               aria-label={`Ver o case ${item.client}`}
-              className="text-left after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-4 focus-visible:after:outline-orange-500"
+              className="text-left after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-4 focus-visible:after:outline-(color:--focus-ring)"
             >
               {item.client}
             </button>

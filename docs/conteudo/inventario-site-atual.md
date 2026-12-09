@@ -396,6 +396,9 @@ O sentido não mudou; só foram corrigidos erros de digitação e grafia do site
 
 - "dever estar" → "deve estar"; "ameniza-los" → "amenizá-los"; "cumprindo restritamente" → "cumprindo estritamente"
 - "um dos principais aeroporto" → "aeroportos"; "efluente líquidos" → "efluentes líquidos"; "amostram in situ" → "amostragem in situ"; "pluma de dispersos atmosférica" → "pluma de dispersão atmosférica"
-- "Infra-estrutura" → "Infraestrutura"; "sócio-ambiental" → "socioambiental"; "Sub Estação" → "Subestação"; "Visita a Nuseed" → "Visita à Nuseed"; "Acreuna" → "Acreúna"
+- "Infra-estrutura" → "Infraestrutura"; "sócio-ambiental" → "socioambiental"; "Sub Estação" → "Subestação"
 - "Bacharel em Direito" → "Direito" (as outras 15 especialidades são áreas, não títulos)
 - Separadores " – " em nomes com sigla viraram parênteses ou vírgula
+- Frases longas dos cases ganharam ponto ou vírgula; números de um dígito perderam o zero à esquerda ("04 etapas" → "4 etapas")
+
+Os artigos do blog ficam exatamente como estão no site, por pedido do cliente.

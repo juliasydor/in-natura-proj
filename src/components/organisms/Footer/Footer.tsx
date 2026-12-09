@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="bg-surface text-green-900">
       <StrataEdge className="-mb-px" />
-      <div className="bg-green-900 pt-10 pb-28 text-white">
+      <div className="bg-green-900 pt-10 pb-28 text-white [--focus-ring:var(--color-orange-500)]">
         <Container>
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
             <div className="flex items-start gap-4">

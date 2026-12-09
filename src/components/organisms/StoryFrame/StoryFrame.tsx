@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import { TerrainPoster } from "@/components/atoms/TerrainPoster";
 import { ChapterNav } from "@/components/molecules/ChapterNav";
 import { TerrainStage } from "@/components/organisms/TerrainStage";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useMediaQuery, WIDE } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import { canRender3D, readEnv } from "@/lib/device";
 import { scrollToTarget } from "@/lib/scroll";
@@ -17,7 +17,6 @@ import {
   type Knot,
 } from "@/lib/story";
 
-const WIDE = "(min-width: 64rem)";
 /** Celular deitado: não sobra altura para o palco. A largura mínima evita o teclado virtual. */
 const CRAMPED = "(min-width: 36rem) and (max-width: 63.99rem) and (max-height: 30rem)";
 

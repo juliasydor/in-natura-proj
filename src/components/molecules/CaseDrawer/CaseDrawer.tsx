@@ -7,6 +7,7 @@ import { Button } from "@/components/atoms/Button";
 import { Heading } from "@/components/atoms/Heading";
 import { Text } from "@/components/atoms/Text";
 import type { Case } from "@/content/types";
+import { longDate } from "@/lib/date";
 
 type Props = { ref: RefObject<HTMLDialogElement | null>; item: Case; onClose: () => void };
 
@@ -33,7 +34,7 @@ export function CaseDrawer({ ref, item, onClose }: Props) {
           type="button"
           aria-label="Fechar case"
           onClick={onClose}
-          className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-white text-green-900 focus-visible:rounded-full"
+          className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-white text-green-900 focus-visible:rounded-full focus-visible:-outline-offset-3"
         >
           <X aria-hidden="true" className="size-6" />
         </button>
@@ -42,6 +43,9 @@ export function CaseDrawer({ ref, item, onClose }: Props) {
         <Heading id="case-titulo">{item.client}</Heading>
         <Text size="lg" className="mt-2">
           {item.service}, {item.place}
+        </Text>
+        <Text className="mt-1">
+          Publicado em <time dateTime={item.date}>{longDate(item.date)}</time>
         </Text>
         <div className="mt-7 flex flex-col gap-4">
           {item.paragraphs.map((paragraph) => (

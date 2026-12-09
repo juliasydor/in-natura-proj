@@ -18,7 +18,7 @@ export function OptionCard({ name, value, checked, onSelect, children, className
         "flex min-h-14 cursor-pointer items-center gap-3.5 rounded-2xl border border-line bg-white px-4 py-3 leading-snug text-ink transition-colors duration-200",
         "hover:border-green-700/50 hover:bg-green-50/60",
         "has-checked:border-green-700 has-checked:bg-green-50 has-checked:inset-ring has-checked:inset-ring-green-700",
-        "has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-orange-500",
+        "has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(color:--focus-ring)",
         className,
       )}
     >

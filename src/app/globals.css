@@ -36,7 +36,7 @@
 
   @keyframes marquee {
     to {
-      transform: translateX(-50%);
+      transform: translateX(calc(-100% / var(--marquee-copies, 2)));
     }
   }
 }
@@ -56,8 +56,13 @@
     overflow-x: clip;
   }
 
+  /* Verde no claro; fundos escuros trocam para laranja. Laranja no branco não dá contraste. */
+  :root {
+    --focus-ring: var(--color-green-900);
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-orange-500);
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -123,6 +128,12 @@
     opacity: 0;
     translate: 12px 0;
   }
+}
+
+/* O motor de animação não baixou: mostra parado o que esperava por ele. */
+[data-motion="off"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* Curvas de nível que se desenham ao entrar na tela. */

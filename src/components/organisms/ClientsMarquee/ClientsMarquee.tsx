@@ -22,6 +22,7 @@ export function ClientsMarquee() {
             key={row[0].name}
             label={`Clientes e parceiros, lista ${index + 1} de ${rows.length}`}
             duration={48}
+            copies={4}
             reverse={index % 2 === 1}
           >
             {row.map((client) => (
