@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { ExtrudeGeometry, Shape } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { material } from "@/components/scene/lib/assets";
 import { palette } from "@/components/scene/lib/palette";
@@ -21,12 +22,12 @@ export function CargoShip() {
       .translate(0, -0.1, 0);
   }, []);
   return (
-    <group>
+    <Solid>
       <mesh geometry={hull} material={material(palette.leafDark)} castShadow receiveShadow />
       <Block size={[4.5, 0.06, 1.02]} at={[-0.35, DECK - 0.16, 0]} color={palette.white} />
       <Block size={[0.5, 0.95, 0.78]} at={[-2.25, DECK, 0]} color={palette.white} />
       <Block size={[0.52, 0.14, 0.8]} at={[-2.25, DECK + 0.62, 0]} color={palette.blue} />
       <Block size={[0.2, 0.4, 0.24]} at={[-2.3, DECK + 0.95, 0]} color={palette.orange} />
-    </group>
+    </Solid>
   );
 }

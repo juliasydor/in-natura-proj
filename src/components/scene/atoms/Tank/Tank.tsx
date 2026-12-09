@@ -1,6 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { Rod } from "@/components/scene/atoms/Rod";
 import { palette } from "@/components/scene/lib/palette";
@@ -15,12 +16,14 @@ export function Tank({ radius, water = palette.water }: Props) {
   });
   return (
     <group>
-      <Rod radius={radius} height={0.34} segments={24} color={palette.concrete} />
-      <Rod radius={radius * 0.86} height={0.02} at={[0, 0.34, 0]} segments={24} color={water} />
+      <Solid>
+        <Rod radius={radius} height={0.34} segments={24} color={palette.concrete} />
+        <Rod radius={radius * 0.86} height={0.02} at={[0, 0.34, 0]} segments={24} color={water} />
+        <Rod radius={0.09} height={0.5} color={palette.steel} />
+      </Solid>
       <group ref={arm}>
         <Block size={[radius * 1.9, 0.06, 0.12]} at={[0, 0.4, 0]} color={palette.orange} />
       </group>
-      <Rod radius={0.09} height={0.5} color={palette.steel} />
     </group>
   );
 }

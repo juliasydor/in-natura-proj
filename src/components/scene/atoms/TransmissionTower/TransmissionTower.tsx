@@ -1,3 +1,4 @@
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { Rod } from "@/components/scene/atoms/Rod";
 import { palette } from "@/components/scene/lib/palette";
@@ -9,7 +10,7 @@ const LEAN = 0.115;
 /** Torre de treliça simplificada; os braços ficam no eixo z. */
 export function TransmissionTower() {
   return (
-    <group>
+    <Solid>
       {[1, -1].flatMap((sx) =>
         [1, -1].map((sz) => (
           <Rod
@@ -35,6 +36,6 @@ export function TransmissionTower() {
           color={i === 0 ? palette.orange : palette.steel}
         />
       ))}
-    </group>
+    </Solid>
   );
 }

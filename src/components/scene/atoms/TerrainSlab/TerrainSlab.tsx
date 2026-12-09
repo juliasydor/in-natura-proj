@@ -8,6 +8,7 @@ import {
   type Group,
   type MeshBasicMaterial,
 } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { material } from "@/components/scene/lib/assets";
 import { settle, smooth } from "@/components/scene/lib/motion";
@@ -134,37 +135,43 @@ export function TerrainSlab() {
         />
       </mesh>
       <group ref={rock} visible={false}>
-        <Block
-          size={[side, LEVELS.soil - LEVELS.rock, side]}
-          at={[0, LEVELS.rock, 0]}
-          color={palette.rock}
-        />
-        {stones.map(([x, z, y, size]) => (
-          <mesh
-            key={`${x}|${z}`}
-            position={[x, y, z]}
-            rotation={[x, y, z]}
-            scale={[size * 1.5, size, size * 1.5]}
-            material={material(palette.rockLight)}
-          >
-            <icosahedronGeometry args={[0.8, 0]} />
-          </mesh>
-        ))}
+        <Solid castShadow={false}>
+          <Block
+            size={[side, LEVELS.soil - LEVELS.rock, side]}
+            at={[0, LEVELS.rock, 0]}
+            color={palette.rock}
+          />
+          {stones.map(([x, z, y, size]) => (
+            <mesh
+              key={`${x}|${z}`}
+              position={[x, y, z]}
+              rotation={[x, y, z]}
+              scale={[size * 1.5, size, size * 1.5]}
+              material={material(palette.rockLight)}
+            >
+              <icosahedronGeometry args={[0.8, 0]} />
+            </mesh>
+          ))}
+        </Solid>
       </group>
       <group ref={soil} visible={false}>
-        <Block
-          size={[side, LEVELS.riverBed - LEVELS.soil, side]}
-          at={[0, LEVELS.soil, 0]}
-          color={palette.soilDark}
-        />
-        {geometry.soil.map((entry, i) => (
-          <mesh key={i} geometry={entry} material={material(palette.soil)} receiveShadow />
-        ))}
+        <Solid castShadow={false}>
+          <Block
+            size={[side, LEVELS.riverBed - LEVELS.soil, side]}
+            at={[0, LEVELS.soil, 0]}
+            color={palette.soilDark}
+          />
+          {geometry.soil.map((entry, i) => (
+            <mesh key={i} geometry={entry} material={material(palette.soil)} receiveShadow />
+          ))}
+        </Solid>
       </group>
       <group ref={grass} visible={false}>
-        {geometry.grass.map((entry, i) => (
-          <mesh key={i} geometry={entry} material={material(palette.grass)} receiveShadow />
-        ))}
+        <Solid castShadow={false}>
+          {geometry.grass.map((entry, i) => (
+            <mesh key={i} geometry={entry} material={material(palette.grass)} receiveShadow />
+          ))}
+        </Solid>
       </group>
       <group ref={water} visible={false}>
         <mesh geometry={geometry.water} material={material(palette.water)} receiveShadow />

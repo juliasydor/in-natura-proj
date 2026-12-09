@@ -12,6 +12,12 @@ const TerrainCanvas = dynamic(
 
 type Props = { compact: boolean };
 
+const poster = (
+  <div className="ml-auto h-full pt-18 lg:w-[58%]">
+    <TerrainPoster />
+  </div>
+);
+
 /** Carrega a cena quando a página já está livre; se ela falhar, mostra a imagem. */
 export function TerrainStage({ compact }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -37,11 +43,8 @@ export function TerrainStage({ compact }: Props) {
 
   return (
     <div ref={ref} className="size-full">
-      {status === "failed" && (
-        <div className="ml-auto h-full pt-18 lg:w-[58%]">
-          <TerrainPoster />
-        </div>
-      )}
+      {status === "failed" && poster}
+      {status === "waiting" && <noscript>{poster}</noscript>}
       {status === "ready" && (
         <ErrorBoundary onError={fail}>
           <TerrainCanvas active={visible} compact={compact} onFail={fail} />

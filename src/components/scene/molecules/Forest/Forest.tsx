@@ -5,7 +5,7 @@ import {
   ConeGeometry,
   CylinderGeometry,
   IcosahedronGeometry,
-  MeshStandardMaterial,
+  MeshLambertMaterial,
   Object3D,
   type InstancedMesh,
 } from "three";
@@ -94,6 +94,7 @@ export function Forest() {
   const crowns = useRef<InstancedMesh>(null);
   const elapsed = useRef(0);
   const last = useRef(-1);
+  const scales = useRef<number[]>([]);
 
   const { trees, geometry, foliage } = useMemo(
     () => ({
@@ -103,7 +104,7 @@ export function Forest() {
         pine: new ConeGeometry(0.32, 0.95, 6).translate(0, 0.78, 0),
         crown: new IcosahedronGeometry(0.36, 0).translate(0, 0.68, 0),
       },
-      foliage: new MeshStandardMaterial({ flatShading: true, roughness: 0.95 }),
+      foliage: new MeshLambertMaterial({ flatShading: true }),
     }),
     [],
   );
@@ -122,13 +123,18 @@ export function Forest() {
     elapsed.current += Math.min(delta, 0.05);
     last.current = t;
 
+    let changed = false;
     trees.forEach((tree, i) => {
       let grown = settle((elapsed.current - tree.delay) / 0.7);
       if (tree.plantAt) grown = settle((t - tree.plantAt) / 0.03);
       if (tree.clearAt) grown *= 1 - smooth(clamp01((t - tree.clearAt) / 0.025));
+      const scale = Math.max(0.0001, grown * tree.size);
+      if (scales.current[i] === scale) return;
+      scales.current[i] = scale;
+      changed = true;
       dummy.position.set(tree.x, 0, tree.z);
       dummy.rotation.y = tree.x * 7;
-      dummy.scale.setScalar(Math.max(0.0001, grown * tree.size));
+      dummy.scale.setScalar(scale);
       dummy.updateMatrix();
       trunks.current!.setMatrixAt(i, dummy.matrix);
       (tree.pine ? pines : crowns).current!.setMatrixAt(i, dummy.matrix);
@@ -137,7 +143,7 @@ export function Forest() {
       dummy.updateMatrix();
       (tree.pine ? crowns : pines).current!.setMatrixAt(i, dummy.matrix);
     });
-    meshes.forEach((mesh) => (mesh!.instanceMatrix.needsUpdate = true));
+    if (changed) meshes.forEach((mesh) => (mesh!.instanceMatrix.needsUpdate = true));
   });
 
   const shared = { castShadow: true, receiveShadow: true, frustumCulled: false };

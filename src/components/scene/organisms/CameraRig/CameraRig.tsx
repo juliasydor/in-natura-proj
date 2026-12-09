@@ -110,7 +110,7 @@ export function CameraRig({ compact }: Props) {
         ref={light}
         intensity={2}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={compact ? [1024, 1024] : [2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
       >

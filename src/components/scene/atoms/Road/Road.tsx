@@ -1,3 +1,4 @@
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { palette } from "@/components/scene/lib/palette";
 
@@ -7,7 +8,7 @@ type Props = { length: number; width?: number };
 export function Road({ length, width = 1.25 }: Props) {
   const dashes = Math.floor(length / 0.7);
   return (
-    <group>
+    <Solid castShadow={false}>
       <Block
         size={[length, 0.03, width + 0.24]}
         at={[-length / 2, 0, 0]}
@@ -29,6 +30,6 @@ export function Road({ length, width = 1.25 }: Props) {
           castShadow={false}
         />
       ))}
-    </group>
+    </Solid>
   );
 }

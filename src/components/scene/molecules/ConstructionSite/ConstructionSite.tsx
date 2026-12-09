@@ -1,3 +1,4 @@
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { Building } from "@/components/scene/atoms/Building";
 import { DrillRig } from "@/components/scene/atoms/DrillRig";
@@ -25,22 +26,24 @@ export function ConstructionSite() {
         <Excavator />
       </Stage>
       <Stage at={0.79} span={0.03}>
-        <Rod
-          radius={0.5}
-          top={0.06}
-          height={0.45}
-          at={[-5.9, 0.04, 2.6]}
-          segments={7}
-          color={palette.soilDark}
-        />
-        {[0, 1, 2].map((i) => (
-          <Block
-            key={i}
-            size={[0.8, 0.07, 0.42]}
-            at={[-4.9, 0.04 + i * 0.09, 2.35]}
-            color={palette.white}
+        <Solid>
+          <Rod
+            radius={0.5}
+            top={0.06}
+            height={0.45}
+            at={[-5.9, 0.04, 2.6]}
+            segments={7}
+            color={palette.soilDark}
           />
-        ))}
+          {[0, 1, 2].map((i) => (
+            <Block
+              key={i}
+              size={[0.8, 0.07, 0.42]}
+              at={[-4.9, 0.04 + i * 0.09, 2.35]}
+              color={palette.white}
+            />
+          ))}
+        </Solid>
       </Stage>
       <Stage at={0.8} span={0.035} position={[-4.4, 0, HALF]}>
         <DrillRig depth={2.1} />

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { ExtrudeGeometry, Shape } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { Rod } from "@/components/scene/atoms/Rod";
 import { material } from "@/components/scene/lib/assets";
@@ -22,7 +23,7 @@ export function Factory() {
     );
   }, []);
   return (
-    <group>
+    <Solid>
       <Block size={[BAY * 3, 1.05, DEPTH]} color={palette.white} />
       <Block size={[BAY * 3 + 0.02, 0.22, DEPTH + 0.02]} at={[0, 0.58, 0]} color={palette.glass} />
       {[0, 1, 2].map((i) => (
@@ -52,6 +53,6 @@ export function Factory() {
           />
         </group>
       ))}
-    </group>
+    </Solid>
   );
 }

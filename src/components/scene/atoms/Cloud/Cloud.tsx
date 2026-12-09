@@ -1,6 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { material } from "@/components/scene/lib/assets";
 import { palette } from "@/components/scene/lib/palette";
 
@@ -27,17 +28,19 @@ export function Cloud({ y, z, speed, offset, scale = 1 }: Props) {
   });
   return (
     <group ref={ref} position={[0, y, z]} scale={0.001}>
-      {puffs.map(([px, py, pz, radius]) => (
-        <mesh
-          key={px}
-          position={[px, py, pz]}
-          scale={[radius, radius * 0.62, radius]}
-          material={material(palette.white)}
-          castShadow
-        >
-          <icosahedronGeometry args={[1, 1]} />
-        </mesh>
-      ))}
+      <Solid>
+        {puffs.map(([px, py, pz, radius]) => (
+          <mesh
+            key={px}
+            position={[px, py, pz]}
+            scale={[radius, radius * 0.62, radius]}
+            material={material(palette.white)}
+            castShadow
+          >
+            <icosahedronGeometry args={[1, 1]} />
+          </mesh>
+        ))}
+      </Solid>
     </group>
   );
 }

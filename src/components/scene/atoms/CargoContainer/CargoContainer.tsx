@@ -1,3 +1,4 @@
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 
 export const CONTAINER = { length: 1.1, height: 0.5, width: 0.52 };
@@ -8,7 +9,7 @@ type Props = { color: string };
 export function CargoContainer({ color }: Props) {
   const { length, height, width } = CONTAINER;
   return (
-    <group>
+    <Solid>
       <Block size={[length, height, width]} color={color} />
       {[-0.4, -0.2, 0, 0.2, 0.4].map((x) => (
         <Block
@@ -19,6 +20,6 @@ export function CargoContainer({ color }: Props) {
           castShadow={false}
         />
       ))}
-    </group>
+    </Solid>
   );
 }

@@ -23,26 +23,18 @@ describe("conteúdo", () => {
     expect(cited.filter((id) => !itemById.has(id))).toEqual([]);
   });
 
-  it("mantém as contagens oficiais do inventário", () => {
-    expect({
-      services: services.length,
-      segments: segments.length,
-      team: team.length,
-      posts: posts.length,
-      cases: cases.length,
-      specialties: about.specialties.length,
-      values: about.values.length,
-      clients: clients.length,
-    }).toEqual({
-      services: 8,
-      segments: 4,
-      team: 25,
-      posts: 12,
-      cases: 4,
-      specialties: 16,
-      values: 6,
-      clients: 11,
-    });
+  // Mínimos, não valores exatos: cases, posts e clientes novos entram sem mexer aqui.
+  it.each([
+    ["serviços", services, 8],
+    ["segmentos", segments, 4],
+    ["equipe", team, 25],
+    ["posts", posts, 12],
+    ["cases", cases, 4],
+    ["especialidades", about.specialties, 16],
+    ["valores", about.values, 6],
+    ["clientes", clients, 11],
+  ])("mantém todo o conteúdo oficial: %s", (_, list, official) => {
+    expect(list.length).toBeGreaterThanOrEqual(official);
   });
 
   it("usa os indicadores do briefing", () => {

@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import {
   Color,
   IcosahedronGeometry,
-  MeshStandardMaterial,
+  MeshLambertMaterial,
   Object3D,
   type InstancedMesh,
 } from "three";
@@ -26,7 +26,7 @@ type Props = {
 export function Smoke({ filterAt }: Props) {
   const ref = useRef<InstancedMesh>(null);
   const geometry = useMemo(() => new IcosahedronGeometry(1, 0), []);
-  const surface = useMemo(() => new MeshStandardMaterial({ flatShading: true, roughness: 1 }), []);
+  const surface = useMemo(() => new MeshLambertMaterial({ flatShading: true }), []);
   useFrame(({ clock }) => {
     const mesh = ref.current;
     if (!mesh) return;

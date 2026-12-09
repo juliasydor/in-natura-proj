@@ -1,6 +1,7 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import type { Group, Mesh } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { CargoContainer, CONTAINER } from "@/components/scene/atoms/CargoContainer";
 import { CargoShip, DECK } from "@/components/scene/atoms/CargoShip";
@@ -87,16 +88,18 @@ export function Port() {
   return (
     <group>
       <Stage at={0.16} span={0.04} position={[3.9, 0, 2.35]}>
-        <Block size={[5.6, QUAY, 2.8]} color={palette.concrete} />
-        {[-1.1, 0.7].map((z) => (
-          <Block
-            key={z}
-            size={[5.4, 0.03, 0.07]}
-            at={[0, QUAY, z]}
-            color={palette.steel}
-            castShadow={false}
-          />
-        ))}
+        <Solid castShadow={false}>
+          <Block size={[5.6, QUAY, 2.8]} color={palette.concrete} />
+          {[-1.1, 0.7].map((z) => (
+            <Block
+              key={z}
+              size={[5.4, 0.03, 0.07]}
+              at={[0, QUAY, z]}
+              color={palette.steel}
+              castShadow={false}
+            />
+          ))}
+        </Solid>
       </Stage>
       {yard.map(([x, level, color], i) => (
         <Stage key={i} at={0.185 + i * 0.006} span={0.03} mode="drop">

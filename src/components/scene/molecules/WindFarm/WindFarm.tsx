@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { QuadraticBezierCurve3, TubeGeometry, Vector3 } from "three";
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Rod } from "@/components/scene/atoms/Rod";
 import { SolarPanel } from "@/components/scene/atoms/SolarPanel";
 import { Stage } from "@/components/scene/atoms/Stage";
@@ -57,9 +58,11 @@ export function WindFarm() {
         </Stage>
       ))}
       <Stage at={0.415} span={0.04} mode="stretch">
-        {lines.map((geometry, i) => (
-          <mesh key={i} geometry={geometry} material={material(palette.asphalt)} />
-        ))}
+        <Solid>
+          {lines.map((geometry, i) => (
+            <mesh key={i} geometry={geometry} material={material(palette.asphalt)} />
+          ))}
+        </Solid>
       </Stage>
       {[3.9, 5.1, 6.3].flatMap((x, column) =>
         [-6.4, -5.5, -4.6].map((z, row) => (

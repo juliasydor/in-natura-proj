@@ -12,6 +12,8 @@ const STEM = 30;
 const PILL = 30;
 const GAP = 5;
 const MAX_STEM = 150;
+/** Segundos que a etiqueta ainda acompanha o terreno enquanto se apaga. */
+const FADE = 0.6;
 const point = new Vector3();
 
 const collides = (a: Placed, b: Placed) =>
@@ -24,8 +26,9 @@ const collides = (a: Placed, b: Placed) =>
 export function LabelProjector({ labels, elements }: Props) {
   const stems = useRef<number[]>([]);
   const widths = useRef<number[]>([]);
+  const fading = useRef<number[]>([]);
 
-  useFrame(({ camera, size }) => {
+  useFrame(({ camera, size }, delta) => {
     const t = storyProgress.current;
     const placed: Placed[] = [];
 
@@ -34,6 +37,7 @@ export function LabelProjector({ labels, elements }: Props) {
         const element = elements.current[index];
         const on = (t > label.from && t < label.to) || (label.inOverview && t > 0.965);
         if (element && element.dataset.visible !== String(on)) element.dataset.visible = String(on);
+        fading.current[index] = on ? FADE : (fading.current[index] ?? 0) - delta;
         point.set(...label.anchor).project(camera);
         return {
           index,
@@ -43,7 +47,7 @@ export function LabelProjector({ labels, elements }: Props) {
           y: ((1 - point.y) / 2) * size.height,
         };
       })
-      .filter((entry) => entry.element)
+      .filter((entry) => entry.element && fading.current[entry.index] > 0)
       // De baixo para cima: quem está atrás é que sobe.
       .sort((a, b) => b.y - a.y);
 

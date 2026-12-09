@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 import { easeOut } from "@/lib/motion";
 
@@ -8,7 +8,7 @@ type Props = { children: ReactNode; delay?: number; className?: string; as?: "di
 
 /** Entrada padrão: fade e subida de 24px, uma vez só. */
 export function Reveal({ children, delay = 0, className, as = "div" }: Props) {
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       className={className}

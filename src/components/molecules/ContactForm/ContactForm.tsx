@@ -1,6 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
@@ -12,8 +11,10 @@ import { Select } from "@/components/atoms/Select";
 import { Text } from "@/components/atoms/Text";
 import { Textarea } from "@/components/atoms/Textarea";
 import { FormField } from "@/components/molecules/FormField";
+import { contactSubjects } from "@/content/contact";
 import { submitLead } from "@/lib/leads/submitLead";
-import { contactFormSchema, contactSubjects, type ContactForm as Values } from "@/lib/schemas";
+import type { ContactForm as Values } from "@/lib/schemas";
+import { contactResolver, preloadValidation } from "@/lib/validation";
 
 export function ContactForm() {
   const {
@@ -23,7 +24,7 @@ export function ContactForm() {
     setError,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<Values>({
-    resolver: zodResolver(contactFormSchema),
+    resolver: contactResolver,
     defaultValues: { name: "", email: "", phone: "", company: "", message: "", consent: false },
   });
   // Registrados aqui, na ordem da tela: é essa ordem que decide qual erro recebe o foco.
@@ -73,7 +74,12 @@ export function ContactForm() {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit(send)} className="grid gap-5 sm:grid-cols-2">
+    <form
+      noValidate
+      onFocus={preloadValidation}
+      onSubmit={handleSubmit(send)}
+      className="grid gap-5 sm:grid-cols-2"
+    >
       <FormField label="Nome" error={errors.name?.message}>
         {(control) => <Input {...control} autoComplete="name" {...fields.name} />}
       </FormField>

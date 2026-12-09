@@ -1,11 +1,13 @@
 "use client";
 
-import { animate, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 
 type Props = { value: number; prefix?: string; className?: string };
 
-const format = (value: number) => Math.round(value).toLocaleString("pt-BR");
+const DURATION = 1600;
+/** Ponto de milhar à mão: `toLocaleString` trava a abertura da página no celular. */
+const format = (value: number) => String(Math.round(value)).replace(/\B(?=(\d{3})+$)/g, ".");
 
 /** O HTML já sai com o valor final; a contagem só acontece quando entra na tela. */
 export function Counter({ value, prefix = "", className }: Props) {
@@ -16,15 +18,14 @@ export function Counter({ value, prefix = "", className }: Props) {
   useEffect(() => {
     const el = ref.current;
     if (!el || !inView || reduced) return;
-    const controls = animate(0, value, {
-      duration: 1.6,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (current) => {
-        el.textContent = `${prefix}${format(current)}`;
-      },
+    const start = performance.now();
+    let frame = requestAnimationFrame(function count(now) {
+      const left = Math.max(0, 1 - (now - start) / DURATION);
+      el.textContent = `${prefix}${format(value * (1 - left ** 5))}`;
+      if (left) frame = requestAnimationFrame(count);
     });
     return () => {
-      controls.stop();
+      cancelAnimationFrame(frame);
       el.textContent = `${prefix}${format(value)}`;
     };
   }, [inView, prefix, reduced, value]);

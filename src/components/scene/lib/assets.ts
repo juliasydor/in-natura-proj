@@ -1,13 +1,14 @@
-import { BoxGeometry, CylinderGeometry, MeshStandardMaterial, type BufferGeometry } from "three";
+import { BoxGeometry, CylinderGeometry, MeshLambertMaterial, type BufferGeometry } from "three";
 
 /** Geometrias e materiais compartilhados: centenas de peças, poucos objetos na GPU. */
 export const unitBox = new BoxGeometry(1, 1, 1);
 
-const materials = new Map<string, MeshStandardMaterial>();
+/** Lambert: a maquete é fosca, e este material pesa bem menos no celular. */
+const materials = new Map<string, MeshLambertMaterial>();
 export function material(color: string) {
   let entry = materials.get(color);
   if (!entry) {
-    entry = new MeshStandardMaterial({ color, flatShading: true, roughness: 0.95 });
+    entry = new MeshLambertMaterial({ color, flatShading: true });
     materials.set(color, entry);
   }
   return entry;

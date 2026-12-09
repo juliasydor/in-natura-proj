@@ -8,6 +8,7 @@ import { Textarea } from "@/components/atoms/Textarea";
 import { FormField } from "@/components/molecules/FormField";
 import { StepActions } from "@/components/molecules/StepActions";
 import type { LeadContact } from "@/lib/schemas";
+import { preloadValidation } from "@/lib/validation";
 import { useSimulator } from "@/store/simulator";
 
 export function StepContact() {
@@ -28,7 +29,7 @@ export function StepContact() {
   };
 
   return (
-    <form noValidate onSubmit={handleSubmit(() => goTo(5))}>
+    <form noValidate onFocus={preloadValidation} onSubmit={handleSubmit(() => goTo(5))}>
       <div className="grid gap-5 sm:grid-cols-2">
         <FormField label="Nome" error={errors.name?.message}>
           {(control) => <Input {...control} autoComplete="name" {...fields.name} />}

@@ -35,9 +35,9 @@ export function Header() {
           : "border-transparent bg-transparent",
       )}
     >
-      <Container className="flex h-[4.5rem] items-center justify-between gap-6">
+      <Container className="flex h-[4.5rem] items-center justify-between gap-2 sm:gap-6">
         <a href="#inicio" aria-label="In Natura, voltar ao início" className="shrink-0">
-          <Logo eager />
+          <Logo eager className="max-[22rem]:h-9" />
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
           <NavLinks

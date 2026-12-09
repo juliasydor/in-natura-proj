@@ -1,9 +1,12 @@
 "use client";
 
 import Lenis from "lenis";
-import { MotionConfig } from "motion/react";
+import { LazyMotion, MotionConfig } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 import { registerLenis } from "@/lib/scroll";
+
+/** O motor de animação chega depois da primeira pintura. */
+const loadFeatures = () => import("@/lib/motionFeatures").then((module) => module.domAnimation);
 
 /** Rolagem suave só com mouse e sem preferência por movimento reduzido. */
 export function SmoothScroll({ children }: { children: ReactNode }) {
@@ -20,5 +23,9 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+  return (
+    <LazyMotion features={loadFeatures} strict>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LazyMotion>
+  );
 }

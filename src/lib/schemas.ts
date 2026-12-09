@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { contactSubjects } from "@/content/contact";
 
 /** Telefone brasileiro com DDD, com ou sem +55 e pontuação. */
 export function isValidPhone(value: string) {
@@ -22,8 +23,6 @@ export const leadContactSchema = z.object({
   company: required("Informe o nome da empresa."),
   message: z.string(),
 });
-
-export const contactSubjects = ["Orçamento", "Informações", "Outro"] as const;
 
 export const contactFormSchema = z.object({
   ...base,

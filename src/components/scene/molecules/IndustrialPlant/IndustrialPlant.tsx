@@ -1,3 +1,4 @@
+import { Solid } from "@/components/scene/atoms/Solid";
 import { Block } from "@/components/scene/atoms/Block";
 import { Factory } from "@/components/scene/atoms/Factory";
 import { Rod } from "@/components/scene/atoms/Rod";
@@ -19,16 +20,18 @@ export function IndustrialPlant() {
         </group>
       </Stage>
       <Stage at={0.58} span={0.04} position={[-1, 0, -4.9]}>
-        <Rod radius={0.42} height={0.3} segments={8} color={palette.concrete} />
-        <Rod radius={0.28} top={0.19} height={CHIMNEY} segments={12} color={palette.white} />
-        <Rod
-          radius={0.225}
-          top={0.215}
-          height={0.3}
-          at={[0, CHIMNEY * 0.72, 0]}
-          segments={12}
-          color={palette.orange}
-        />
+        <Solid>
+          <Rod radius={0.42} height={0.3} segments={8} color={palette.concrete} />
+          <Rod radius={0.28} top={0.19} height={CHIMNEY} segments={12} color={palette.white} />
+          <Rod
+            radius={0.225}
+            top={0.215}
+            height={0.3}
+            at={[0, CHIMNEY * 0.72, 0]}
+            segments={12}
+            color={palette.orange}
+          />
+        </Solid>
       </Stage>
       <Stage at={0.615} span={0.03} position={[-1, CHIMNEY, -4.9]}>
         <Smoke filterAt={0.62} />
@@ -43,9 +46,11 @@ export function IndustrialPlant() {
         <Tank radius={0.62} />
       </Stage>
       <Stage at={0.625} span={0.02}>
-        <Block size={[0.7, 0.1, 0.1]} at={[-4.35, 0.12, -5.7]} color={palette.steel} />
-        <Block size={[0.1, 0.1, 1.2]} at={[-3.1, 0.12, -4.5]} color={palette.steel} />
-        <Block size={[0.1, 0.1, 1]} at={[-6.1, 0.12, -4.4]} color={palette.steel} />
+        <Solid>
+          <Block size={[0.7, 0.1, 0.1]} at={[-4.35, 0.12, -5.7]} color={palette.steel} />
+          <Block size={[0.1, 0.1, 1.2]} at={[-3.1, 0.12, -4.5]} color={palette.steel} />
+          <Block size={[0.1, 0.1, 1]} at={[-6.1, 0.12, -4.4]} color={palette.steel} />
+        </Solid>
       </Stage>
     </group>
   );

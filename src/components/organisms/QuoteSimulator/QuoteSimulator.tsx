@@ -1,7 +1,7 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { Container } from "@/components/atoms/Container";
@@ -17,8 +17,9 @@ import { StepSuccess } from "@/components/molecules/StepSuccess";
 import { StepSummary } from "@/components/molecules/StepSummary";
 import { headings } from "@/content/home";
 import { easeOut } from "@/lib/motion";
-import { leadContactSchema, type LeadContact } from "@/lib/schemas";
+import type { LeadContact } from "@/lib/schemas";
 import { HEADER_OFFSET, scrollToTarget } from "@/lib/scroll";
+import { leadResolver } from "@/lib/validation";
 import { useSimulator, type Step } from "@/store/simulator";
 
 const steps: Record<Step, { title: string; Content: ComponentType }> = {
@@ -54,7 +55,7 @@ export function QuoteSimulator() {
 
   // Fica acima dos passos para que voltar ou trocar de segmento não apague o contato.
   const form = useForm<LeadContact>({
-    resolver: zodResolver(leadContactSchema),
+    resolver: leadResolver,
     defaultValues: { name: "", company: "", email: "", phone: "", message: "", consent: false },
   });
 
@@ -89,7 +90,7 @@ export function QuoteSimulator() {
             <StepIndicator step={step} onGoTo={goTo} />
             <FormProvider {...form}>
               <AnimatePresence mode="wait" initial={false} custom={direction}>
-                <motion.div
+                <m.div
                   key={step}
                   custom={direction}
                   variants={slide}
@@ -112,7 +113,7 @@ export function QuoteSimulator() {
                     {title}
                   </h3>
                   <Content />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </FormProvider>
           </div>
