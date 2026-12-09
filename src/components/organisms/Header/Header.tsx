@@ -1,7 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { Container } from "@/components/atoms/Container";
 import { Logo } from "@/components/atoms/Logo";
@@ -9,13 +9,14 @@ import { NavLinks } from "@/components/molecules/NavLinks";
 import { MobileMenu } from "@/components/organisms/MobileMenu";
 import { nav } from "@/content/home";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useModal } from "@/hooks/useModal";
 import { cn } from "@/lib/cn";
 
 const sectionIds = nav.map((entry) => entry.id);
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const menuRef = useRef<HTMLDialogElement>(null);
+  const { ref: menuRef, open: openMenu, close: closeMenu } = useModal();
   const active = useActiveSection(sectionIds);
 
   useEffect(() => {
@@ -52,14 +53,14 @@ export function Header() {
           <button
             type="button"
             aria-label="Abrir menu"
-            onClick={() => menuRef.current?.showModal()}
+            onClick={openMenu}
             className="grid size-12 place-items-center rounded-full text-green-900 lg:hidden"
           >
             <Menu aria-hidden="true" className="size-7" />
           </button>
         </div>
       </Container>
-      <MobileMenu ref={menuRef} active={active} />
+      <MobileMenu ref={menuRef} active={active} onClose={closeMenu} />
     </header>
   );
 }

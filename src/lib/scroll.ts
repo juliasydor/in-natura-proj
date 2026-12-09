@@ -23,3 +23,9 @@ export function scrollToTarget(target: HTMLElement | number) {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
 }
+
+/** Trava a rolagem suave enquanto um painel modal está aberto. */
+export function lockScroll(locked: boolean) {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+}

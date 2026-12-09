@@ -1,4 +1,8 @@
 import { AboutSection } from "@/components/organisms/AboutSection";
+import { BlogSection } from "@/components/organisms/BlogSection";
+import { CasesCarousel } from "@/components/organisms/CasesCarousel";
+import { ClientsMarquee } from "@/components/organisms/ClientsMarquee";
+import { ContactSection } from "@/components/organisms/ContactSection";
 import { Footer } from "@/components/organisms/Footer";
 import { Header } from "@/components/organisms/Header";
 import { QuoteSimulator } from "@/components/organisms/QuoteSimulator";
@@ -24,6 +28,10 @@ export function LandingTemplate() {
         <AboutSection />
         <ServicesExplorer />
         <QuoteSimulator />
+        <CasesCarousel />
+        <ClientsMarquee />
+        <BlogSection />
+        <ContactSection />
       </main>
       <Footer />
       <WhatsAppFloat />
