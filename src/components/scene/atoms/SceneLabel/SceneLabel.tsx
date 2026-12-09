@@ -17,7 +17,7 @@ export function SceneLabel({ children, highlight, ref }: Props) {
       <div className="absolute bottom-0 left-0 flex origin-bottom -translate-x-1/2 scale-75 flex-col items-center opacity-0 transition-[opacity,scale] duration-500 ease-out-soft group-data-[visible=true]/label:scale-100 group-data-[visible=true]/label:opacity-100">
         <span
           className={cn(
-            "rounded-full border-2 bg-white px-3 py-1 font-mono text-xs leading-snug whitespace-nowrap text-green-900 sm:text-sm",
+            "rounded-full border-2 bg-white px-2.5 py-1 font-mono text-[0.8125rem] lg:px-3 lg:text-sm leading-snug whitespace-nowrap text-green-900 xl:text-base",
             highlight ? "border-orange-500" : "border-green-500",
           )}
         >

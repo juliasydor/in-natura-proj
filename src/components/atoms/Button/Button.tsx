@@ -24,9 +24,9 @@ const variants: Record<Variant, string> = {
 };
 
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-4 text-[0.95rem]",
-  md: "min-h-12 px-6 text-base",
-  lg: "min-h-14 px-7 text-lg",
+  sm: "min-h-11 px-4 text-[1.0625rem]",
+  md: "min-h-12 px-5.5 text-[1.125rem]",
+  lg: "min-h-14 px-7 text-[1.25rem]",
 };
 
 /** Puxão magnético de até 5px em direção ao cursor, só com mouse. */

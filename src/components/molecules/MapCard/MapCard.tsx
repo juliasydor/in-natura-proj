@@ -16,7 +16,7 @@ export function MapCard() {
         />
       </span>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <p className="rounded-lg bg-white px-3 py-2 font-mono text-sm text-green-900">
+        <p className="rounded-lg bg-white px-3 py-2 font-mono text-label text-green-900">
           {site.coordinates}
         </p>
         <Button variant="primary" size="sm" href={site.mapsUrl} external>

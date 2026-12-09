@@ -35,7 +35,7 @@ export function CaseCard({ item, onOpen }: Props) {
             className="size-7 shrink-0 text-green-500 transition-transform duration-300 ease-out-soft group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </div>
-        <p className="mt-1 text-muted">
+        <p className="mt-1 text-balance text-muted">
           {item.service}, {item.place}
         </p>
         <dl className="mt-auto grid pt-7 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))] sm:gap-4">
@@ -44,8 +44,8 @@ export function CaseCard({ item, onOpen }: Props) {
               key={value}
               className="flex flex-row-reverse items-baseline justify-end gap-x-4 border-t border-line py-2.5 max-[22rem]:flex-col-reverse max-[22rem]:items-stretch sm:flex-col-reverse sm:items-stretch sm:pt-3 sm:pb-0"
             >
-              <dt className="text-[0.9rem] leading-snug text-muted sm:mt-1">{label}</dt>
-              <dd className="w-28 shrink-0 font-display text-[1.15rem] leading-tight font-semibold text-green-700 sm:w-auto sm:text-[1.35rem]">
+              <dt className="text-label leading-snug text-muted sm:mt-1">{label}</dt>
+              <dd className="w-28 shrink-0 font-display text-body leading-tight font-semibold text-green-700 sm:w-auto sm:text-sub">
                 {value}
               </dd>
             </div>

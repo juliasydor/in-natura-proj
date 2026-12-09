@@ -15,7 +15,7 @@ const TerrainCanvas = dynamic(
 type Props = { compact: boolean };
 
 /** A área da cena que fica livre: abaixo do menu e, no desktop, à direita do texto. */
-const frame = "ml-auto h-full pt-18 lg:w-[58%]";
+const frame = "ml-auto h-full pt-18 lg:w-[51%]";
 const poster = (
   <div className={frame}>
     <TerrainPoster />

@@ -19,7 +19,7 @@ export function PrincipleCard({ title, text, emphasis }: Props) {
           "text-pretty",
           emphasis
             ? "font-display text-[clamp(1.6rem,1.2rem+1.5vw,2.5rem)] leading-[1.12] font-medium tracking-[-0.025em]"
-            : "text-[1.125rem] leading-[1.55]",
+            : "text-lead leading-[1.55]",
         )}
       >
         {text}

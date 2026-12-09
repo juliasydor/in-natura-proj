@@ -12,7 +12,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 
 export function ChapterPanel({ segment, index, total }: Props) {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <div>
         <Eyebrow>
           {pad(index + 1)} / {pad(total)}

@@ -18,7 +18,7 @@ export function NavLinks({ active, onNavigate, className, linkClassName }: Props
             onClick={onNavigate}
             aria-current={active === id ? "true" : undefined}
             className={cn(
-              "inline-flex min-h-11 items-center font-display font-medium transition-colors duration-200",
+              "inline-flex min-h-11 items-center font-display text-small font-medium transition-colors duration-200",
               linkClassName,
             )}
           >

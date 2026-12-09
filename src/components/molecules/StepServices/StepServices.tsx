@@ -63,7 +63,7 @@ export function StepServices() {
               >
                 <summary className={summaryClasses}>
                   <span className="font-medium">{service.name}</span>
-                  <span className="flex items-center gap-3 font-mono text-sm font-normal text-green-700">
+                  <span className="flex items-center gap-3 font-mono text-label font-normal text-green-700">
                     {marked > 0 && `${marked} de ${items.length}`}
                     <ChevronDown
                       aria-hidden="true"

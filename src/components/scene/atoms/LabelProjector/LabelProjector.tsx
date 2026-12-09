@@ -1,15 +1,21 @@
 import { useFrame } from "@react-three/fiber";
 import { useRef, type RefObject } from "react";
 import { Vector3 } from "three";
+import { HEADER } from "@/components/scene/lib/camera";
 import type { LabelSpec } from "@/components/scene/lib/labels";
 import { storyProgress } from "@/lib/story";
 
-type Props = { labels: LabelSpec[]; elements: RefObject<(HTMLDivElement | null)[]> };
+type Props = {
+  labels: LabelSpec[];
+  elements: RefObject<(HTMLDivElement | null)[]>;
+  /** Palco baixo do celular: hastes curtas, para as etiquetas caberem abaixo do menu. */
+  compact: boolean;
+};
 
 type Placed = { left: number; right: number; top: number; bottom: number };
 
-const STEM = 30;
-const PILL = 30;
+const STEM = { compact: 10, wide: 30 };
+const PILL = 34;
 const GAP = 5;
 const MAX_STEM = 150;
 /** Segundos que a etiqueta ainda acompanha o terreno enquanto se apaga. */
@@ -23,7 +29,7 @@ const collides = (a: Placed, b: Placed) =>
   a.bottom > b.top - GAP;
 
 /** Leva cada etiqueta ao seu ponto do terreno e sobe as que se sobreporiam. */
-export function LabelProjector({ labels, elements }: Props) {
+export function LabelProjector({ labels, elements, compact }: Props) {
   const stems = useRef<number[]>([]);
   const widths = useRef<number[]>([]);
   const fading = useRef<number[]>([]);
@@ -61,8 +67,13 @@ export function LabelProjector({ labels, elements }: Props) {
         bottom: y - stem,
         top: y - stem - PILL,
       });
-      let goal = STEM;
+      let goal = compact ? STEM.compact : STEM.wide;
       while (goal < MAX_STEM && placed.some((other) => collides(at(goal), other))) goal += 6;
+      // Sem espaço abaixo do menu, melhor sumir do que aparecer cortada.
+      if (at(goal).top < HEADER) {
+        element!.dataset.visible = "false";
+        continue;
+      }
       placed.push(at(goal));
       const current = stems.current[index] ?? goal;
       stems.current[index] = current + (goal - current) * 0.15;

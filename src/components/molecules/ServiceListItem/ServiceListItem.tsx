@@ -28,12 +28,12 @@ export function ServiceListItem({ id, name, summary, count, open, onSelect }: Pr
       >
         <LegendSwatch id={id} />
         <span className="flex-1">
-          <span className="block font-display text-[1.2rem] leading-tight font-semibold tracking-[-0.015em] text-green-900">
+          <span className="block font-display text-sub leading-tight font-semibold tracking-[-0.015em] text-green-900">
             {name}
           </span>
-          <span className="mt-1 block text-[0.98rem] leading-snug text-muted">{summary}</span>
+          <span className="mt-1 block text-labelall leading-snug text-muted">{summary}</span>
         </span>
-        <span className="font-mono text-sm text-green-700">
+        <span className="font-mono text-label text-green-700">
           {count}
           <span className="sr-only"> itens</span>
         </span>

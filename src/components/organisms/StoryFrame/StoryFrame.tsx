@@ -5,12 +5,12 @@ import { TerrainPoster } from "@/components/atoms/TerrainPoster";
 import { ChapterNav } from "@/components/molecules/ChapterNav";
 import { TerrainStage } from "@/components/organisms/TerrainStage";
 import { useMediaQuery, WIDE } from "@/hooks/useMediaQuery";
-import { cn } from "@/lib/cn";
 import { canRender3D, readEnv } from "@/lib/device";
-import { scrollToTarget } from "@/lib/scroll";
+import { HEADER_OFFSET, scrollToTarget } from "@/lib/scroll";
 import {
   chapterAt,
   mapProgress,
+  stepKnots,
   stepProgress,
   storyProgress,
   type Chapter,
@@ -32,6 +32,7 @@ type Props = { children: ReactNode };
  */
 export function StoryFrame({ children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const knots = useRef<Knot[]>([]);
   const [chapter, setChapter] = useState<Chapter>("intro");
   const supported3D = useSyncExternalStore(never, supports3D, () => true);
@@ -42,18 +43,22 @@ export function StoryFrame({ children }: Props) {
   useEffect(() => {
     const frame = ref.current;
     if (!is3D || !frame) return;
-    // Linha de leitura: meio da tela no desktop; no celular, meio da área abaixo do palco.
-    const reading = wide ? 0.5 : 0.74;
 
     const measure = () => {
-      const steps = [...frame.querySelectorAll<HTMLElement>("[data-story-step]")];
-      knots.current = steps.map((step, index) => {
-        const box = step.getBoundingClientRect();
-        const center = box.top + window.scrollY + box.height / 2;
-        return {
-          scroll: index === 0 ? 0 : Math.max(0, center - window.innerHeight * reading),
-          t: stepProgress[step.dataset.storyStep as Chapter],
-        };
+      // Faixa livre para o texto: abaixo do menu ou, no celular, abaixo do palco.
+      const start = wide ? HEADER_OFFSET : (stage.current?.offsetHeight ?? 0) + 16;
+      const view = { start, end: window.innerHeight - 24 };
+      const panels = [...frame.querySelectorAll<HTMLElement>("[data-story-panel]")];
+      knots.current = panels.flatMap((panel) => {
+        const step = panel.closest<HTMLElement>("[data-story-step]")!.dataset.storyStep as Chapter;
+        if (step === "intro") return [{ scroll: 0, t: 0 }];
+        const { top, bottom } = panel.getBoundingClientRect();
+        const { scrollY } = window;
+        return stepKnots(
+          stepProgress[step],
+          { top: top + scrollY, bottom: bottom + scrollY },
+          view,
+        );
       });
       update();
     };
@@ -82,15 +87,11 @@ export function StoryFrame({ children }: Props) {
     <div ref={ref} data-mode={is3D ? "3d" : "static"} className="group/story relative">
       {is3D ? (
         <div className="pointer-events-none absolute inset-0 z-10 lg:z-0">
-          <div className="sticky top-0 h-[48svh] bg-white before:absolute before:inset-x-0 before:bottom-0 before:z-1 before:h-16 before:bg-linear-to-t before:from-white before:to-transparent after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-white after:to-transparent lg:h-svh lg:bg-transparent lg:before:hidden lg:after:hidden">
+          <div
+            ref={stage}
+            className="sticky top-0 h-[40svh] bg-white before:absolute before:inset-x-0 before:bottom-0 before:z-1 before:h-8 before:bg-linear-to-t before:from-white before:to-transparent after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-white after:to-transparent lg:h-svh lg:bg-transparent lg:before:hidden lg:after:hidden"
+          >
             <TerrainStage compact={!wide} />
-            {/* Névoa atrás do texto dos capítulos, quando a câmera chega perto do terreno. */}
-            <div
-              className={cn(
-                "absolute inset-y-0 left-0 hidden w-[56%] bg-linear-to-r from-white from-74% to-transparent transition-opacity duration-700 lg:block",
-                chapter === "intro" || chapter === "final" ? "opacity-0" : "opacity-100",
-              )}
-            />
             <ChapterNav
               chapter={chapter}
               onGoTo={goTo}
@@ -99,7 +100,7 @@ export function StoryFrame({ children }: Props) {
           </div>
         </div>
       ) : (
-        <div className="pointer-events-none h-[46svh] pt-16 lg:absolute lg:top-0 lg:right-0 lg:h-svh lg:w-[58%] lg:pt-20">
+        <div className="pointer-events-none h-[46svh] pt-16 lg:absolute lg:top-0 lg:right-0 lg:h-svh lg:w-[50%] lg:pt-20">
           <TerrainPoster />
         </div>
       )}

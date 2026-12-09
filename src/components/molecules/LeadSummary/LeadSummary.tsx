@@ -14,7 +14,7 @@ function Block({ title, onEdit, children }: BlockProps) {
   return (
     <div className="flex items-start justify-between gap-5 border-t border-line py-4">
       <div className="min-w-0">
-        <dt className="text-[0.95rem] text-muted">{title}</dt>
+        <dt className="text-small text-muted">{title}</dt>
         <dd className="mt-0.5 font-medium break-words text-ink">{children}</dd>
       </div>
       {onEdit && (

@@ -12,9 +12,9 @@ type Props = {
 const sizes = {
   hero: "text-hero font-semibold",
   title: "text-title font-semibold",
-  lg: "text-[clamp(1.6rem,1.2rem+1.4vw,2.35rem)] leading-[1.1] tracking-[-0.025em] font-semibold",
-  md: "text-[1.4rem] leading-tight tracking-[-0.02em] font-semibold",
-  sm: "text-[1.125rem] leading-snug tracking-[-0.01em] font-semibold",
+  lg: "text-[clamp(1.8rem,1.35rem+1.5vw,2.75rem)] leading-[1.1] tracking-[-0.025em] font-semibold",
+  md: "text-[clamp(1.5rem,1.4rem+0.5vw,1.9rem)] leading-tight tracking-[-0.02em] font-semibold",
+  sm: "text-sub leading-snug tracking-[-0.01em] font-semibold",
 };
 
 export function Heading({ as: Tag = "h2", size = "title", id, children, className }: Props) {

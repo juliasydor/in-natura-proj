@@ -17,14 +17,9 @@ export function ChapterNav({ chapter, onGoTo, className }: Props) {
                 type="button"
                 aria-current={current ? "true" : undefined}
                 onClick={() => onGoTo(id)}
-                className="group flex min-h-11 items-center gap-3 font-display text-[0.95rem] font-medium text-green-900"
+                className="group flex min-h-11 items-center gap-3 font-display text-small font-medium text-green-900"
               >
-                <span
-                  className={cn(
-                    "rounded-md bg-white/90 px-2 py-0.5 transition-opacity duration-300",
-                    !current && "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
-                  )}
-                >
+                <span className="rounded-md bg-white px-2 py-0.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                   {name}
                 </span>
                 <span

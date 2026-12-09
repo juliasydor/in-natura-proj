@@ -47,10 +47,10 @@ export function Footer() {
               </p>
             </address>
           </div>
-          <div className="mt-10 flex flex-col gap-3 border-t border-white/20 pt-6 text-[0.95rem] text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/20 pt-6 text-labelall text-white/75 sm:flex-row sm:items-center sm:justify-between">
             <p>© In Natura Soluções Ambientais</p>
             <SocialLinks linkClassName="text-white/85 hover:text-white" />
-            <p className="font-mono text-sm">{site.coordinates}</p>
+            <p className="font-mono text-label">{site.coordinates}</p>
           </div>
         </Container>
       </div>

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FrameGuard } from "@/components/scene/atoms/FrameGuard";
 import { LabelProjector } from "@/components/scene/atoms/LabelProjector";
 import { SceneLabel } from "@/components/scene/atoms/SceneLabel";
+import { FOV } from "@/components/scene/lib/camera";
 import { sceneLabels } from "@/components/scene/lib/labels";
 import { CameraRig } from "@/components/scene/organisms/CameraRig";
 import { TerrainDiorama } from "@/components/scene/organisms/TerrainDiorama";
@@ -44,7 +45,7 @@ export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
         shadows="percentage"
         dpr={[1, maxDpr]}
         frameloop={warm && active ? "always" : "never"}
-        camera={{ fov: 20, near: 10, far: 160, position: [20, 25, 45] }}
+        camera={{ fov: FOV, near: 10, far: 160, position: [20, 25, 45] }}
         gl={{ powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           // A checagem obriga o navegador a esperar cada shader; só interessa ao desenvolver.
@@ -56,7 +57,12 @@ export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
         <ContextGuard onFail={onFail} />
         <CameraRig compact={compact} />
         <TerrainDiorama onReady={start} />
-        <LabelProjector key={String(compact)} labels={labels} elements={elements} />
+        <LabelProjector
+          key={String(compact)}
+          labels={labels}
+          elements={elements}
+          compact={compact}
+        />
       </Canvas>
       {labels.map((label, index) => (
         <SceneLabel

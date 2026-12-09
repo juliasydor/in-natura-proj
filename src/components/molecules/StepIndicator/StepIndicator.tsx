@@ -36,7 +36,7 @@ export function StepIndicator({ step, onGoTo }: Props) {
               </span>
               <span
                 className={cn(
-                  "flex items-center gap-1.5 min-h-6 font-display text-[0.95rem] leading-tight font-medium whitespace-nowrap",
+                  "flex items-center gap-1.5 min-h-6 font-display text-small leading-tight font-medium whitespace-nowrap",
                   current ? "text-green-900" : done ? "text-green-700" : "text-muted",
                   done && "group-hover:underline group-hover:underline-offset-4",
                   !current && "max-sm:invisible",

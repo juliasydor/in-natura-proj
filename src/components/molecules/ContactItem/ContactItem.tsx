@@ -5,8 +5,8 @@ type Props = { label: string; href?: string; external?: boolean; children: React
 export function ContactItem({ label, href, external, children }: Props) {
   return (
     <div className="border-t border-line py-4">
-      <dt className="text-[0.95rem] text-muted">{label}</dt>
-      <dd className="mt-0.5 font-display text-[1.15rem] leading-snug font-medium break-words text-green-900">
+      <dt className="text-small text-muted">{label}</dt>
+      <dd className="mt-0.5 font-display text-sub leading-snug font-medium break-words text-green-900">
         {href ? (
           <a
             href={href}

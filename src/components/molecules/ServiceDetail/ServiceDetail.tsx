@@ -9,7 +9,7 @@ export function ServiceDetail({ service, onQuote }: Props) {
     <div className="pt-2 pb-8 lg:p-10 xl:p-12">
       <p
         aria-hidden="true"
-        className="hidden font-display text-[clamp(1.6rem,1.2rem+1.4vw,2.35rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-green-900 lg:block"
+        className="hidden font-display text-[clamp(1.8rem,1.35rem+1.5vw,2.75rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-green-900 lg:block"
       >
         {service.name}
       </p>
@@ -22,14 +22,12 @@ export function ServiceDetail({ service, onQuote }: Props) {
       </div>
       {service.groups.map((group) => (
         <div key={group.title} className="mt-8">
-          <h4 className="font-display text-[1.125rem] font-semibold text-green-900">
-            {group.title}
-          </h4>
+          <h4 className="font-display text-sub font-semibold text-green-900">{group.title}</h4>
           <ul className="mt-3 gap-x-10 sm:columns-2">
             {group.items.map((item) => (
               <li
                 key={item.id}
-                className="flex break-inside-avoid gap-3 py-1.5 text-[1rem] leading-snug"
+                className="flex break-inside-avoid gap-3 py-1.5 text-small leading-snug"
               >
                 <span
                   aria-hidden="true"

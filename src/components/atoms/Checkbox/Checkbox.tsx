@@ -6,7 +6,7 @@ type Props = ComponentProps<"input"> & { label: ReactNode };
 export function Checkbox({ label, className, ...props }: Props) {
   return (
     <label
-      className={cn("flex cursor-pointer items-start gap-3 text-[0.95rem] leading-snug", className)}
+      className={cn("flex cursor-pointer items-start gap-3 text-small leading-snug", className)}
     >
       <input
         type="checkbox"

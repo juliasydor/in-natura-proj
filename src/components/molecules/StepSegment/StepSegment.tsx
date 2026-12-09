@@ -25,7 +25,7 @@ export function StepSegment() {
               value={id}
               checked={segment === id}
               onSelect={() => setSegment(id)}
-              className="min-h-16 font-display text-lg font-semibold text-green-900"
+              className="min-h-16 font-display text-sub font-semibold text-green-900"
             >
               {label}
             </OptionCard>

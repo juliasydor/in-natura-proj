@@ -24,6 +24,27 @@ const limits: [number, Chapter][] = [
 export const chapterAt = (t: number): Chapter =>
   limits.find(([limit]) => t < limit)?.[1] ?? "final";
 
+/** Quanto a linha do tempo anda enquanto se lê um texto mais alto que a tela. */
+const HOLD = 0.05;
+
+/**
+ * Rolagem em que a cena chega ao momento `t` de um bloco. `panel` é o texto na página e `view`,
+ * a faixa livre da tela. Texto mais alto que ela: a cena chega com o título e espera até o fim.
+ */
+export function stepKnots(
+  t: number,
+  panel: { top: number; bottom: number },
+  view: { start: number; end: number },
+): Knot[] {
+  const first = panel.top - view.start;
+  const last = panel.bottom - view.end;
+  if (last <= first) return [{ scroll: Math.max(0, (first + last) / 2), t }];
+  return [
+    { scroll: Math.max(0, first), t },
+    { scroll: Math.max(0, last), t: Math.min(1, t + HOLD) },
+  ];
+}
+
 /** Posição de rolagem → linha do tempo, interpolando entre blocos de qualquer altura. */
 export function mapProgress(scroll: number, knots: Knot[]): number {
   if (knots.length === 0) return 0;

@@ -11,24 +11,28 @@ import { headings } from "@/content/home";
 
 export function AboutSection() {
   return (
-    <section id="sobre" aria-labelledby="sobre-titulo" className="pt-16 pb-24 sm:pt-24 sm:pb-32">
+    <section
+      id="sobre"
+      aria-labelledby="sobre-titulo"
+      className="overflow-x-clip pt-16 pb-24 sm:pt-24 sm:pb-32"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
           <div>
             <Heading id="sobre-titulo">{headings.about.title}</Heading>
-            <p className="mt-7 max-w-[58ch] text-[1.3rem] leading-[1.55] text-pretty text-ink/85">
+            <p className="mt-7 max-w-[58ch] text-lead leading-[1.55] text-pretty text-ink/85">
               {about.intro}
             </p>
           </div>
           <div>
-            <p className="font-display text-lg leading-snug font-semibold text-green-900">
+            <p className="font-display text-sub leading-snug font-semibold text-green-900">
               {about.audienceIntro}
             </p>
             <ul className="mt-5">
               {about.audiences.map(({ title, detail }) => (
                 <li key={title} className="border-t border-line py-4">
                   <span className="font-medium text-ink">{title}</span>
-                  {detail && <span className="block text-[0.98rem] text-muted">{detail}</span>}
+                  {detail && <span className="block text-small text-muted">{detail}</span>}
                 </li>
               ))}
             </ul>
