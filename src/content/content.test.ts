@@ -64,7 +64,9 @@ describe("conteúdo", () => {
   });
 
   it("aponta só para imagens que existem em public/", () => {
-    const images = [...cases, ...posts].map((entry) => entry.image).concat(team.map((p) => p.photo));
+    const images = [...cases, ...posts]
+      .map((entry) => entry.image)
+      .concat(team.map((p) => p.photo));
     expect(images.filter((src) => !existsSync(`public${src}`))).toEqual([]);
   });
 

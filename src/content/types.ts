@@ -1,13 +1,7 @@
 export type SegmentId = "infraestrutura" | "energia" | "industria" | "construcao";
 
 export type NeedId =
-  | "licenciar"
-  | "regularizar"
-  | "condicionantes"
-  | "gestao"
-  | "residuos"
-  | "campo"
-  | "outra";
+  "licenciar" | "regularizar" | "condicionantes" | "gestao" | "residuos" | "campo" | "outra";
 
 export type ServiceId =
   | "licenciamento"
@@ -88,9 +82,4 @@ export type TeamMember = { name: string; role: string; photo: string };
 export type Stat = { id: string; value: number; prefix: string; label: string };
 
 export type ValueId =
-  | "satisfacao"
-  | "dialogo"
-  | "honestidade"
-  | "atmosfera"
-  | "pertencimento"
-  | "reconhecimento";
+  "satisfacao" | "dialogo" | "honestidade" | "atmosfera" | "pertencimento" | "reconhecimento";

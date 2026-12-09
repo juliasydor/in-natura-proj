@@ -10,5 +10,7 @@ const sizes = {
 };
 
 export function Text({ children, size = "md", className }: Props) {
-  return <p className={cn("max-w-[68ch] text-pretty text-muted", sizes[size], className)}>{children}</p>;
+  return (
+    <p className={cn("max-w-[68ch] text-pretty text-muted", sizes[size], className)}>{children}</p>
+  );
 }

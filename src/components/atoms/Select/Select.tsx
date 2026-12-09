@@ -6,7 +6,10 @@ import { cn } from "@/lib/cn";
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
     <span className="relative block">
-      <select className={cn(controlClasses, "min-h-12 appearance-none pr-11", className)} {...props}>
+      <select
+        className={cn(controlClasses, "min-h-12 appearance-none pr-11", className)}
+        {...props}
+      >
         {children}
       </select>
       <ChevronDown

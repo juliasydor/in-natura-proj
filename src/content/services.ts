@@ -251,11 +251,11 @@ export const services: Service[] = [
             [I, E, C],
             "Topografia planialtimétrica",
           ),
-          item(
-            "cadastral",
-            "Levantamentos topográficos cadastrais de áreas urbanas e rurais",
-            [I, E, C],
-          ),
+          item("cadastral", "Levantamentos topográficos cadastrais de áreas urbanas e rurais", [
+            I,
+            E,
+            C,
+          ]),
           item("nivelamento", "Nivelamento geométrico", [I, C]),
           item(
             "locacao",
