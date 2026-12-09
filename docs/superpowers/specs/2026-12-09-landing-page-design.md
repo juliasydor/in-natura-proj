@@ -306,7 +306,11 @@ própria cena) quando:
 
 - não há WebGL;
 - `prefers-reduced-motion` está ativo;
-- é um aparelho fraco (`navigator.hardwareConcurrency <= 4` em tela de toque).
+- é um aparelho fraco: tela de toque com `navigator.deviceMemory` informado e `<= 2`, ou
+  `<= 4` com `hardwareConcurrency <= 4`. Não usar só o número de núcleos: o Safari do iPhone
+  informa poucos núcleos por privacidade e não informa memória, então iPhones cairiam na
+  imagem parada sem necessidade;
+- a cena falha ao abrir ou perde o contexto WebGL.
 
 Nesse caso, os 4 capítulos viram blocos empilhados normais (texto + chips), sem sticky.
 
