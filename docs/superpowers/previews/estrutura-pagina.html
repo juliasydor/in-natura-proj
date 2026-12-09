@@ -1,0 +1,91 @@
+<style>
+  .flow { display: flex; flex-direction: column; gap: 10px; }
+  .sec { display: grid; grid-template-columns: 46% 1fr; gap: 18px; background: var(--bg-secondary); border: 1px solid var(--border, #e5e5e7); border-radius: 12px; padding: 14px; align-items: start; }
+  .sec.new { border-left: 4px solid #F28C30; }
+  .sec.kept { border-left: 4px solid #3d8b2f; }
+  .wf { background: #fff; border: 1px solid #e3e8e4; border-radius: 8px; padding: 10px; font-size: 10px; color: #6b766e; min-height: 70px; position: relative; overflow: hidden; }
+  .wf .row { display: flex; gap: 6px; } .wf .col { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .bx { background: #eef2ef; border-radius: 5px; padding: 6px; text-align: center; flex: 1; }
+  .bx.g { background: #dcefd5; color: #2c6b22; } .bx.o { background: #fde3cc; color: #a3540c; } .bx.d { background: #1f5f2b; color: #fff; } .bx.b { background: #4a3527; color: #fff; }
+  .ln { height: 6px; background: #e3e8e4; border-radius: 3px; } .ln.s { width: 60%; } .ln.t { height: 10px; background: #c9d6cc; width: 80%; }
+  .num { font-size: 15px; font-weight: 700; color: #1f5f2b; }
+  .notes h3 { margin: 0 0 4px; font-size: .98rem; display: flex; align-items: center; gap: 8px; }
+  .notes p { margin: 0 0 6px; font-size: .84rem; color: var(--text-secondary); line-height: 1.45; }
+  .notes .anim { font-size: .8rem; color: var(--text-primary); background: var(--bg-primary); border-radius: 6px; padding: 5px 8px; display: inline-block; }
+  .pill { font-size: .66rem; padding: 2px 7px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+  .pill.n { background: #fde3cc; color: #a3540c; } .pill.k { background: #dcefd5; color: #2c6b22; }
+  .idx { font-family: ui-monospace, monospace; color: var(--text-tertiary); font-size: .75rem; }
+  .legend { display: flex; gap: 14px; font-size: .8rem; color: var(--text-secondary); margin: 0 0 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; } .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .stick { position: absolute; right: 8px; top: 8px; font-size: 9px; background: #1f5f2b; color: #fff; padding: 2px 6px; border-radius: 4px; }
+  .wa { position: absolute; right: 8px; bottom: 8px; width: 22px; height: 22px; border-radius: 50%; background: #25D366; }
+  @media (max-width: 760px) { .sec { grid-template-columns: 1fr; } }
+</style>
+
+<h2>Estrutura da landing page, de cima para baixo</h2>
+<p class="subtitle">Uma página única. Os links do menu levam às seções. Todo o conteúdo do site atual está aqui, mais os pedidos do cliente. Os formulários funcionam na tela (validação e tela de sucesso), mas ainda não enviam nada.</p>
+<div class="legend"><span><i style="background:#3d8b2f"></i>Conteúdo que já existe no site</span><span><i style="background:#F28C30"></i>Pedido novo do cliente</span></div>
+
+<div class="flow">
+
+  <div class="sec kept">
+    <div class="wf"><div class="row" style="align-items:center"><div class="bx" style="flex:.6">logo</div><div class="bx" style="flex:2">Sobre · Segmentos · Serviços · Cases · Blog · Contato</div><div class="bx o" style="flex:.9">Solicitar orçamento</div></div></div>
+    <div class="notes"><h3><span class="idx">00</span>Menu fixo <span class="pill k">existe</span> <span class="pill n">+ botão orçamento</span></h3><p>Fica fixo no topo e ganha fundo de vidro fosco ao rolar. No celular, vira um menu em tela cheia.</p></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf" style="min-height:120px"><span class="stick">fixo enquanto rola</span><div class="row"><div class="col"><div class="ln t"></div><div class="ln t" style="width:60%"></div><div class="ln s"></div><div class="row" style="margin-top:4px"><div class="bx d">Simular orçamento</div><div class="bx">Segmentos</div></div></div><div class="bx g" style="flex:1.1;min-height:90px;display:flex;align-items:center;justify-content:center">terreno 3D<br>se montando</div></div></div>
+    <div class="notes"><h3><span class="idx">01</span>Abertura: Terreno vivo <span class="pill k">existe</span></h3><p>Título, resumo de quem é a In Natura (desde 2009, atuação nacional) e dois botões. O terreno se monta conforme a rolagem: rocha, solo, grama, rio, árvores.</p><span class="anim">Animação: camadas caem no lugar, o rio se desenha e as árvores brotam.</span></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf" style="min-height:120px"><span class="stick">mesmo terreno, fixo</span><div class="row"><div class="bx g" style="flex:1.1;min-height:90px;display:flex;align-items:center;justify-content:center">terreno + segmento<br>em destaque</div><div class="col"><div class="row"><div class="bx d" style="flex:.5">1</div><div class="bx" style="flex:.5">2</div><div class="bx" style="flex:.5">3</div><div class="bx" style="flex:.5">4</div></div><div class="ln t"></div><div class="ln"></div><div class="ln s"></div><div class="row"><div class="bx g">EIA/RIMA</div><div class="bx g">PRAD</div><div class="bx g">Outorgas</div></div></div></div></div>
+    <div class="notes"><h3><span class="idx">02</span>Segmentos de atuação <span class="pill k">existe</span> <span class="pill n">+ serviços por segmento</span></h3><p>Continua sobre o mesmo terreno. A cada rolagem surge um segmento: Infraestrutura (estrada e porto), Energia (aerogerador e torre), Indústria e Serviços (fábrica com filtro) e Construção Civil (prédio subindo). Ao lado aparecem o texto do site e a lista de serviços daquele segmento.</p><span class="anim">Como no vídeo: o objeto se monta e o texto troca junto.</span></div>
+  </div>
+
+  <div class="sec new">
+    <div class="wf"><div class="row"><div class="bx"><div class="num">+15</div>anos</div><div class="bx"><div class="num">+1.000</div>projetos</div><div class="bx"><div class="num">+600</div>clientes</div><div class="bx"><div class="num">+40</div>indústrias</div></div></div>
+    <div class="notes"><h3><span class="idx">03</span>Indicadores <span class="pill n">novo</span></h3><p>Os quatro números do pedido, em destaque, com o selo de anos de dedicação.</p><span class="anim">Animação: os números contam do zero quando entram na tela.</span></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf"><div class="row"><div class="col"><div class="ln t"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div><div class="col"><div class="row"><div class="bx g">Missão</div><div class="bx g">Visão</div><div class="bx g">Propósito</div></div><div class="row"><div class="bx">6 valores</div></div></div></div><div class="row" style="margin-top:6px"><div class="bx">Eng. Ambiental · Biologia · Geologia · Arqueologia · Topografia · …</div></div></div>
+    <div class="notes"><h3><span class="idx">04</span>Sobre a In Natura <span class="pill k">existe</span></h3><p>Textos de "Empresa": histórico, missão, visão, propósito, os 6 valores e as 16 especialidades da equipe, que passam numa faixa contínua. Inclui uma faixa com fotos do Time In Natura.</p></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf"><div class="row"><div class="bx g" style="flex:.4">Todos</div><div class="bx" style="flex:.6">Infra</div><div class="bx" style="flex:.6">Energia</div><div class="bx" style="flex:.6">Indústria</div><div class="bx" style="flex:.6">Construção</div></div><div class="row" style="margin-top:6px"><div class="col" style="flex:.8"><div class="bx d">Licenciamento</div><div class="bx">Sistema de Gestão</div><div class="bx">Efluentes</div><div class="bx">Emissões</div><div class="bx">…</div></div><div class="col" style="flex:1.2"><div class="ln t"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div><div class="row"><div class="bx g">LP</div><div class="bx g">LI</div><div class="bx g">LO</div></div></div></div></div>
+    <div class="notes"><h3><span class="idx">05</span>Serviços <span class="pill k">existe</span> <span class="pill n">+ organizado por segmento</span></h3><p>Os 8 serviços do site. Clicar num serviço abre o detalhe ao lado, com todos os subitens (o licenciamento tem mais de 30). O filtro no topo mostra só o que vale para cada segmento.</p></div>
+  </div>
+
+  <div class="sec new">
+    <div class="wf"><div class="row"><div class="bx d" style="flex:.5">1 Segmento</div><div class="bx" style="flex:.5">2 Necessidade</div><div class="bx" style="flex:.5">3 Serviços</div><div class="bx" style="flex:.5">4 Contato</div></div><div class="row" style="margin-top:6px"><div class="bx g">Infraestrutura</div><div class="bx">Energia</div><div class="bx">Indústria</div><div class="bx">Construção</div></div><div class="row" style="margin-top:6px"><div class="bx" style="flex:3;text-align:left">Recomendados: Licenciamento · EIA/RIMA · PGRS</div><div class="bx o">Avançar →</div></div></div>
+    <div class="notes"><h3><span class="idx">06</span>Simulador de orçamento <span class="pill n">novo</span></h3><p>Quatro passos: o segmento da empresa, a necessidade (ex.: licenciar um novo empreendimento, renovar licença, regularizar, atender fiscalização, certificar ISO 14001), os serviços recomendados (já marcados, dá para ajustar) e os dados de contato. No fim, aparece um resumo. "Enviar" mostra a tela de sucesso.</p><span class="anim">Animação: o terreno em miniatura acende o segmento escolhido.</span></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf"><div class="row"><div class="bx" style="min-height:50px">COPEL<br>15 meses</div><div class="bx" style="min-height:50px">Porto de Imbituba<br>18 meses</div><div class="bx" style="min-height:50px">Santos Dumont<br>4 auditores</div><div class="bx" style="min-height:50px">CCR<br>4 rodovias</div></div></div>
+    <div class="notes"><h3><span class="idx">07</span>Cases de sucesso <span class="pill k">existe</span> <span class="pill n">+ reformulado</span></h3><p>Os 4 cases reais, com números de destaque. Cada um abre o texto completo e a lista de entregas. Os cards rolam na horizontal, com curvas de nível no fundo (o toque do Mapa técnico). Feito para receber novos cases depois.</p></div>
+  </div>
+
+  <div class="sec new">
+    <div class="wf"><div class="row"><div class="bx">COPEL</div><div class="bx">CCR</div><div class="bx">Chesf</div><div class="bx">EDP</div><div class="bx">Nuseed</div><div class="bx">Neodent</div><div class="bx">→</div></div></div>
+    <div class="notes"><h3><span class="idx">08</span>Clientes e parceiros <span class="pill n">reformulado</span></h3><p>Faixa de logos em movimento. O carrossel do site atual está vazio, então uso os nomes citados no site (COPEL, SCPar Porto de Imbituba, Santos Dumont, CCR, Chesf, Nuseed, Gestamp, Neodent, ClearCorrect, EDP) como marcas de texto. Os logos de verdade entram quando o cliente enviar.</p></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf"><div class="row"><div class="bx" style="min-height:44px;flex:1.4">post em destaque</div><div class="col"><div class="bx">post</div><div class="bx">post</div></div></div></div>
+    <div class="notes"><h3><span class="idx">09</span>Blog <span class="pill k">existe</span> <span class="pill n">+ novo layout</span></h3><p>Os posts mais recentes do blog real, com categoria (Institucional, Técnico, Legislação) e data. O painel para a equipe publicar fica para a fase de servidor.</p></div>
+  </div>
+
+  <div class="sec new">
+    <div class="wf"><span class="wa"></span><div class="row"><div class="col"><div class="ln t"></div><div class="ln"></div><div class="ln s"></div><div class="bx">Av. Mal. Floriano Peixoto, 720 · (41) 3359-2432</div></div><div class="col"><div class="bx">nome</div><div class="bx">e-mail · telefone</div><div class="bx">mensagem</div><div class="bx o">Enviar</div></div></div></div>
+    <div class="notes"><h3><span class="idx">10</span>Contato + botão flutuante de WhatsApp <span class="pill n">novo</span></h3><p>Formulário de contato, endereço, telefone, e-mail e redes sociais. O botão do WhatsApp fica fixo no canto em toda a página.</p></div>
+  </div>
+
+  <div class="sec kept">
+    <div class="wf"><div class="row"><div class="bx b">logo · menu · contato · redes · © In Natura Soluções Ambientais</div></div></div>
+    <div class="notes"><h3><span class="idx">11</span>Rodapé <span class="pill k">existe</span></h3></div>
+  </div>
+
+</div>
