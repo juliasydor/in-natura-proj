@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green-50: #f1f8ec;
+  --color-green-100: #dcefd2;
+  --color-green-300: #8fca72;
+  --color-green-500: #4f9a2f;
+  --color-green-700: #2f641d;
+  --color-green-900: #12300d;
+  --color-orange-100: #fde8d3;
+  --color-orange-500: #f28c30;
+  --color-orange-600: #db741a;
+  --color-earth-700: #4a3527;
+  --color-earth-900: #2b1e15;
+  --color-sky-500: #5b8fd9;
+  --color-ink: #14201a;
+  --color-muted: #5d6b61;
+  --color-line: #e3e8e4;
+  --color-surface: #f6f8f5;
+  --color-whatsapp: #25d366;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --text-hero: clamp(2.6rem, 1.4rem + 4.4vw, 5rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.035em;
+  --text-title: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.03em;
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    background: #fff;
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-orange-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-green-100);
+  }
+
+  button,
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+}
+
+/* Curvas de nível que se desenham ao entrar na tela. */
+.contour path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.contour[data-drawn="true"] path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2.4s var(--ease-out-soft);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .contour path {
+    stroke-dashoffset: 0;
+  }
+}

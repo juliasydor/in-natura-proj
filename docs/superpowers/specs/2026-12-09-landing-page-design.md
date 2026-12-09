@@ -584,5 +584,4 @@ perdido: ela é obrigatória (seção 8.6).
 - Logos dos clientes e parceiros (e autorização para exibir).
 - Validação da relação serviços × segmentos.
 - Confirmar "+15 anos" (briefing) ou "16/17 anos" (selo atual).
-- Imagem correta do case COPEL (o arquivo atual se chama `utfpr`).
 - E-mail do setor comercial (para a fase de servidor).

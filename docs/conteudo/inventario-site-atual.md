@@ -387,5 +387,5 @@ Fotos relativas a `https://innaturasa.com.br`.
 ## Divergências a validar com o cliente
 
 - Tempo de mercado: o selo e o banner dizem "16 anos"; o briefing pede "Mais de 15 anos". A nova página usa os números do briefing.
-- O thumbnail do case COPEL se chama `utfpr-300x196.jpg` (provável imagem trocada).
+- O arquivo do case COPEL se chama `utfpr.jpg`, mas a foto está certa: mostra uma subestação e um colete da In Natura.
 - Grafia "Infra-estrutura" no menu e na visão; a nova página usa "Infraestrutura" nos títulos (o texto da visão fica como está).
