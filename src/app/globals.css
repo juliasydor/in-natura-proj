@@ -157,6 +157,71 @@
   }
 }
 
+/* Abertura e segmentos no celular. */
+@keyframes encaixar {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+@keyframes correr {
+  from {
+    translate: -8px 3px;
+  }
+  to {
+    translate: 8px -3px;
+  }
+}
+@keyframes passar {
+  from {
+    translate: -7px 0;
+  }
+  to {
+    translate: 7px 0;
+  }
+}
+@keyframes balancar {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+@keyframes ondular {
+  to {
+    translate: 40px 0;
+  }
+}
+@keyframes atravessar {
+  from {
+    translate: -120px 0;
+  }
+  to {
+    translate: 260px 0;
+  }
+}
+@keyframes fumaca {
+  from {
+    opacity: 0.9;
+    translate: 0 0;
+    scale: 0.5;
+  }
+  to {
+    opacity: 0;
+    translate: 16px -20px;
+    scale: 1.5;
+  }
+}
+@keyframes carregar {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 26px 0;
+  }
+}
+
 /* O motor de animação não baixou: mostra parado o que esperava por ele. */
 [data-motion="off"] [data-reveal] {
   opacity: 1 !important;

@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useThree } from "@react-three/fiber";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FrameGuard } from "@/components/scene/atoms/FrameGuard";
 import { LabelProjector } from "@/components/scene/atoms/LabelProjector";
 import { SceneLabel } from "@/components/scene/atoms/SceneLabel";
@@ -13,7 +13,6 @@ import { TerrainDiorama } from "@/components/scene/organisms/TerrainDiorama";
 type Props = {
   /** Fora da tela, a cena para de desenhar. */
   active: boolean;
-  compact: boolean;
   /** A cena vai desenhar o primeiro quadro. */
   onReady: () => void;
   onFail: () => void;
@@ -28,7 +27,7 @@ function ContextGuard({ onFail }: Pick<Props, "onFail">) {
   return null;
 }
 
-export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
+export function TerrainCanvas({ active, onReady, onFail }: Props) {
   const [maxDpr, setMaxDpr] = useState(1.75);
   const [warm, setWarm] = useState(false);
   const start = useCallback(() => {
@@ -36,7 +35,6 @@ export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
     onReady();
   }, [onReady]);
   const elements = useRef<(HTMLDivElement | null)[]>([]);
-  const labels = useMemo(() => sceneLabels(compact), [compact]);
 
   return (
     <div aria-hidden="true" className="relative size-full overflow-hidden">
@@ -55,16 +53,11 @@ export function TerrainCanvas({ active, compact, onReady, onFail }: Props) {
       >
         <FrameGuard onSlow={() => setMaxDpr(1)} />
         <ContextGuard onFail={onFail} />
-        <CameraRig compact={compact} />
+        <CameraRig />
         <TerrainDiorama onReady={start} />
-        <LabelProjector
-          key={String(compact)}
-          labels={labels}
-          elements={elements}
-          compact={compact}
-        />
+        <LabelProjector labels={sceneLabels} elements={elements} />
       </Canvas>
-      {labels.map((label, index) => (
+      {sceneLabels.map((label, index) => (
         <SceneLabel
           key={label.id}
           highlight={label.highlight}

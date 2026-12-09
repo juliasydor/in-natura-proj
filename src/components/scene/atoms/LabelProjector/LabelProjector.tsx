@@ -8,13 +8,11 @@ import { storyProgress } from "@/lib/story";
 type Props = {
   labels: LabelSpec[];
   elements: RefObject<(HTMLDivElement | null)[]>;
-  /** Palco baixo do celular: hastes curtas, para as etiquetas caberem abaixo do menu. */
-  compact: boolean;
 };
 
 type Placed = { left: number; right: number; top: number; bottom: number };
 
-const STEM = { compact: 10, wide: 30 };
+const STEM = 30;
 const PILL = 34;
 const GAP = 5;
 const MAX_STEM = 150;
@@ -29,7 +27,7 @@ const collides = (a: Placed, b: Placed) =>
   a.bottom > b.top - GAP;
 
 /** Leva cada etiqueta ao seu ponto do terreno e sobe as que se sobreporiam. */
-export function LabelProjector({ labels, elements, compact }: Props) {
+export function LabelProjector({ labels, elements }: Props) {
   const stems = useRef<number[]>([]);
   const widths = useRef<number[]>([]);
   const fading = useRef<number[]>([]);
@@ -41,7 +39,7 @@ export function LabelProjector({ labels, elements, compact }: Props) {
     const visible = labels
       .map((label, index) => {
         const element = elements.current[index];
-        const on = (t > label.from && t < label.to) || (label.inOverview && t > 0.965);
+        const on = (t > label.from && t < label.to) || t > 0.965;
         if (element && element.dataset.visible !== String(on)) element.dataset.visible = String(on);
         fading.current[index] = on ? FADE : (fading.current[index] ?? 0) - delta;
         point.set(...label.anchor).project(camera);
@@ -67,7 +65,7 @@ export function LabelProjector({ labels, elements, compact }: Props) {
         bottom: y - stem,
         top: y - stem - PILL,
       });
-      let goal = compact ? STEM.compact : STEM.wide;
+      let goal = STEM;
       while (goal < MAX_STEM && placed.some((other) => collides(at(goal), other))) goal += 6;
       // Sem espaço abaixo do menu, melhor sumir do que aparecer cortada.
       if (at(goal).top < HEADER) {

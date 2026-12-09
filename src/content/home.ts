@@ -16,6 +16,7 @@ export const hero = {
 
 export const story = {
   title: "Segmentos de atuação",
+  pickerHint: "Toque no segmento do seu projeto.",
   closingTitle: "Seu projeto está em algum ponto deste terreno.",
   closingText:
     "Conte em que fase ele está e veja quais serviços ambientais costumam entrar. São quatro passos.",

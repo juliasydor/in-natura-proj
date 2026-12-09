@@ -79,9 +79,12 @@ organismos. `node scripts/gen-index.mjs` cria o `index.ts` das pastas novas.
 
 `StoryFrame` transforma a rolagem em um número de 0 a 1 (`lib/story.ts`), e cada peça da cena
 aparece no seu trecho dessa linha do tempo pelo átomo `Stage`. A cena não carrega com movimento
-reduzido, sem WebGL, em aparelho com pouca memória ou em celular deitado. Nesses casos, e se o
-WebGL cair, entra `public/images/terreno-poster.webp`, capturada da própria cena: se o terreno
-mudar, refaça essa imagem e `src/app/opengraph-image.jpg`.
+reduzido, sem WebGL ou em aparelho com pouca memória. Nesses casos, e se o WebGL cair, entra
+`public/images/terreno-poster.webp`, capturada da própria cena: se o terreno mudar, refaça essa
+imagem e `src/app/opengraph-image.jpg`.
+
+A cena é só para telas a partir de 1024px. No celular e no tablet ela nem é baixada: a abertura
+usa `HeroMosaic` (fotos dos cases e os quadrados do logo) e os segmentos usam `SegmentPicker`.
 
 ## A confirmar com a In Natura
 

@@ -11,8 +11,6 @@ export type LabelSpec = {
   from: number;
   to: number;
   highlight: boolean;
-  /** Volta no fecho, com o terreno inteiro à vista. */
-  inOverview: boolean;
 };
 
 /** Onde cada texto de `sceneLabels` se prende, na mesma ordem. */
@@ -55,17 +53,14 @@ const placement: Record<SegmentId, { from: number; to: number; anchors: Anchor[]
   },
 };
 
-/** Telas estreitas: duas etiquetas por capítulo e uma por segmento na vista geral. */
-export const sceneLabels = (compact: boolean): LabelSpec[] =>
-  segments.flatMap(({ id, sceneLabels: texts }) => {
-    const { from, to, anchors } = placement[id];
-    return texts.slice(0, compact ? 2 : 3).map((text, i) => ({
-      id: `${id}|${text}`,
-      text,
-      anchor: anchors[i],
-      from: from + i * 0.012,
-      to,
-      highlight: i === 0,
-      inOverview: !compact || i === 0,
-    }));
-  });
+export const sceneLabels: LabelSpec[] = segments.flatMap(({ id, sceneLabels: texts }) => {
+  const { from, to, anchors } = placement[id];
+  return texts.map((text, i) => ({
+    id: `${id}|${text}`,
+    text,
+    anchor: anchors[i],
+    from: from + i * 0.012,
+    to,
+    highlight: i === 0,
+  }));
+});

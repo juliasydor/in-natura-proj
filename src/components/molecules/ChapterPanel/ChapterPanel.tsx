@@ -6,20 +6,24 @@ import { SegmentActions } from "@/components/molecules/SegmentActions";
 import { itemLabel } from "@/content/services";
 import type { Segment } from "@/content/types";
 
-type Props = { segment: Segment; index: number; total: number };
+type Props = {
+  segment: Segment;
+  /** Posição na sequência da abertura, quando os segmentos aparecem em ordem. */
+  position?: { index: number; total: number };
+};
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-export function ChapterPanel({ segment, index, total }: Props) {
+export function ChapterPanel({ segment, position }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Eyebrow>
-          {pad(index + 1)} / {pad(total)}
-        </Eyebrow>
-        <Heading as="h3" className="mt-2">
-          {segment.name}
-        </Heading>
+        {position && (
+          <Eyebrow className="mb-2">
+            {pad(position.index + 1)} / {pad(position.total)}
+          </Eyebrow>
+        )}
+        <Heading as="h3">{segment.name}</Heading>
       </div>
       {segment.paragraphs.map((paragraph) => (
         <Text key={paragraph}>{paragraph}</Text>

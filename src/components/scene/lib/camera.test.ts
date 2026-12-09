@@ -13,8 +13,8 @@ const extremes = [
 ];
 
 /** Retângulo do terreno na tela, em pixels, ao longo de toda a história. */
-function bounds(width: number, height: number, compact: boolean) {
-  const free = compact ? 1 : freeWidth(width);
+function bounds(width: number, height: number) {
+  const free = freeWidth(width);
   const camera = new PerspectiveCamera(FOV, width / height, 10, 160);
   centerInFreeArea(camera, width, height, free);
   const box = { left: Infinity, right: -Infinity, top: Infinity, bottom: -Infinity, widest: 0 };
@@ -42,24 +42,12 @@ describe("enquadramento da cena", () => {
     [1521, 730],
     [1905, 950],
     [2545, 1300],
-  ])("no desktop %i×%i, o terreno cabe inteiro ao lado do texto", (width, height) => {
-    const box = bounds(width, height, false);
+  ])("em %i×%i, o terreno cabe inteiro ao lado do texto", (width, height) => {
+    const box = bounds(width, height);
     expect(box.left).toBeGreaterThanOrEqual(box.freeLeft);
     expect(box.right).toBeLessThanOrEqual(width);
     expect(box.top).toBeGreaterThanOrEqual(HEADER);
     expect(box.bottom).toBeLessThanOrEqual(height);
     expect(box.widest / width).toBeLessThanOrEqual(0.45);
-  });
-
-  it.each([
-    [360, 270],
-    [390, 320],
-    [768, 390],
-  ])("no celular e no tablet, palco de %i×%i, o terreno cabe inteiro", (width, height) => {
-    const box = bounds(width, height, true);
-    expect(box.left).toBeGreaterThanOrEqual(0);
-    expect(box.right).toBeLessThanOrEqual(width);
-    expect(box.top).toBeGreaterThanOrEqual(HEADER);
-    expect(box.bottom).toBeLessThanOrEqual(height);
   });
 });

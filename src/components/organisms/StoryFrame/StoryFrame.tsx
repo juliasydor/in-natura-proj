@@ -17,9 +17,6 @@ import {
   type Knot,
 } from "@/lib/story";
 
-/** Celular deitado: não sobra altura para o palco. A largura mínima evita o teclado virtual. */
-const CRAMPED = "(min-width: 36rem) and (max-width: 63.99rem) and (max-height: 30rem)";
-
 const never = () => () => {};
 let supported: boolean | undefined;
 const supports3D = () => (supported ??= canRender3D(readEnv()));
@@ -27,27 +24,24 @@ const supports3D = () => (supported ??= canRender3D(readEnv()));
 type Props = { children: ReactNode };
 
 /**
- * Moldura da história. Com 3D, o palco fica fixo e os blocos `data-story-step` passam
- * por cima (por baixo, no celular). Sem 3D, imagem e blocos empilhados.
+ * Moldura da história no desktop. Com 3D, o palco fica fixo e os blocos `data-story-step`
+ * passam ao lado. Sem 3D, imagem e blocos empilhados. No celular e no tablet não há palco:
+ * a abertura e os segmentos têm desenho próprio.
  */
 export function StoryFrame({ children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const knots = useRef<Knot[]>([]);
   const [chapter, setChapter] = useState<Chapter>("intro");
   const supported3D = useSyncExternalStore(never, supports3D, () => true);
-  const cramped = useMediaQuery(CRAMPED, false);
   const wide = useMediaQuery(WIDE, true);
-  const is3D = supported3D && !cramped;
+  const is3D = supported3D && wide;
 
   useEffect(() => {
     const frame = ref.current;
     if (!is3D || !frame) return;
 
     const measure = () => {
-      // Faixa livre para o texto: abaixo do menu ou, no celular, abaixo do palco.
-      const start = wide ? HEADER_OFFSET : (stage.current?.offsetHeight ?? 0) + 16;
-      const view = { start, end: window.innerHeight - 24 };
+      const view = { start: HEADER_OFFSET, end: window.innerHeight - 24 };
       const panels = [...frame.querySelectorAll<HTMLElement>("[data-story-panel]")];
       knots.current = panels.flatMap((panel) => {
         const step = panel.closest<HTMLElement>("[data-story-step]")!.dataset.storyStep as Chapter;
@@ -76,7 +70,7 @@ export function StoryFrame({ children }: Props) {
       observer.disconnect();
       window.removeEventListener("scroll", update);
     };
-  }, [is3D, wide]);
+  }, [is3D]);
 
   const goTo = (target: Chapter) => {
     const knot = knots.current.find((entry) => entry.t === stepProgress[target]);
@@ -85,23 +79,23 @@ export function StoryFrame({ children }: Props) {
 
   return (
     <div ref={ref} data-mode={is3D ? "3d" : "static"} className="group/story relative">
-      {is3D ? (
-        <div className="pointer-events-none absolute inset-0 z-10 lg:z-0">
-          <div
-            ref={stage}
-            className="sticky top-0 h-[40svh] bg-white before:absolute before:inset-x-0 before:bottom-0 before:z-1 before:h-8 before:bg-linear-to-t before:from-white before:to-transparent after:absolute after:inset-x-0 after:top-full after:h-8 after:bg-linear-to-b after:from-white after:to-transparent lg:h-svh lg:bg-transparent lg:before:hidden lg:after:hidden"
-          >
-            <TerrainStage compact={!wide} />
-            <ChapterNav
-              chapter={chapter}
-              onGoTo={goTo}
-              className="pointer-events-auto absolute top-1/2 right-5 hidden -translate-y-1/2 lg:block"
-            />
-          </div>
-        </div>
-      ) : (
-        <div className="pointer-events-none h-[46svh] pt-16 lg:absolute lg:top-0 lg:right-0 lg:h-svh lg:w-[50%] lg:pt-20">
-          <TerrainPoster />
+      {wide && (
+        // `max-lg:hidden` cobre o HTML do servidor, que ainda não sabe a largura da tela.
+        <div className="pointer-events-none absolute inset-0 max-lg:hidden">
+          {is3D ? (
+            <div className="sticky top-0 h-svh">
+              <TerrainStage />
+              <ChapterNav
+                chapter={chapter}
+                onGoTo={goTo}
+                className="pointer-events-auto absolute top-1/2 right-5 -translate-y-1/2"
+              />
+            </div>
+          ) : (
+            <div className="ml-auto h-svh w-[50%] pt-20">
+              <TerrainPoster />
+            </div>
+          )}
         </div>
       )}
       <div className="relative lg:pointer-events-none lg:z-10 lg:**:data-story-panel:pointer-events-auto">

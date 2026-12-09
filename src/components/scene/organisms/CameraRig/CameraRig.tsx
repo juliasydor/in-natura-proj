@@ -4,17 +4,12 @@ import type { DirectionalLight, PerspectiveCamera } from "three";
 import { centerInFreeArea, framing, freeWidth } from "@/components/scene/lib/camera";
 import { storyProgress } from "@/lib/story";
 
-type Props = {
-  /** No celular a cena usa a largura toda; no desktop, só a parte à direita do texto. */
-  compact: boolean;
-};
-
 /** Amortece o progresso, conduz a câmera e leva a luz junto, como uma maquete em mesa giratória. */
-export function CameraRig({ compact }: Props) {
+export function CameraRig() {
   const camera = useThree((state) => state.camera) as PerspectiveCamera;
   const size = useThree((state) => state.size);
   const light = useRef<DirectionalLight>(null);
-  const free = compact ? 1 : freeWidth(size.width);
+  const free = freeWidth(size.width);
 
   useEffect(() => {
     centerInFreeArea(camera, size.width, size.height, free);
@@ -42,7 +37,7 @@ export function CameraRig({ compact }: Props) {
         ref={light}
         intensity={2}
         castShadow
-        shadow-mapSize={compact ? [1024, 1024] : [2048, 2048]}
+        shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
       >

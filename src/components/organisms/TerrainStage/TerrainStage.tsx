@@ -12,10 +12,8 @@ const TerrainCanvas = dynamic(
   { ssr: false },
 );
 
-type Props = { compact: boolean };
-
-/** A área da cena que fica livre: abaixo do menu e, no desktop, à direita do texto. */
-const frame = "ml-auto h-full pt-18 lg:w-[51%]";
+/** A área da cena que fica livre: abaixo do menu e à direita do texto. */
+const frame = "ml-auto h-full w-[51%] pt-18";
 const poster = (
   <div className={frame}>
     <TerrainPoster />
@@ -23,7 +21,7 @@ const poster = (
 );
 
 /** Um esboço segura o lugar até a cena ficar pronta; se ela falhar, entra a imagem. */
-export function TerrainStage({ compact }: Props) {
+export function TerrainStage() {
   const ref = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<"waiting" | "ready" | "failed">("waiting");
   const [drawing, setDrawing] = useState(false);
@@ -57,7 +55,7 @@ export function TerrainStage({ compact }: Props) {
         </noscript>
       )}
       {status !== "failed" && (
-        <div className={cn(frame, "absolute inset-y-0 right-0 w-full")}>
+        <div className={cn(frame, "absolute inset-y-0 right-0")}>
           <TerrainSketch
             className={cn("transition-opacity duration-700", drawing && "opacity-0")}
           />
@@ -65,7 +63,7 @@ export function TerrainStage({ compact }: Props) {
       )}
       {status === "ready" && (
         <ErrorBoundary onError={fail}>
-          <TerrainCanvas active={visible} compact={compact} onReady={reveal} onFail={fail} />
+          <TerrainCanvas active={visible} onReady={reveal} onFail={fail} />
         </ErrorBoundary>
       )}
     </div>
