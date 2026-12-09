@@ -18,8 +18,8 @@ export function TerrainStory() {
         aria-labelledby="inicio-titulo"
         className="lg:group-data-[mode=3d]/story:min-h-[135svh]"
       >
-        <Container className="flex flex-col justify-center pt-6 pb-16 lg:min-h-svh lg:pt-24">
-          <div className="lg:w-[46%]">
+        <Container className="flex flex-col justify-center pt-6 pb-16 max-lg:group-data-[mode=3d]/story:pt-[calc(48svh+1rem)] lg:min-h-svh lg:pt-24">
+          <div data-story-panel className="lg:w-[46%]">
             <Eyebrow>{hero.eyebrow}</Eyebrow>
             <Heading as="h1" size="hero" id="inicio-titulo" className="mt-4">
               {hero.title}
@@ -27,7 +27,7 @@ export function TerrainStory() {
             <Text size="lg" className="mt-6 max-w-[46ch]">
               {hero.text}
             </Text>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button variant="quote" size="lg" href="#simulador">
                 Simular meu orçamento
               </Button>
@@ -39,7 +39,12 @@ export function TerrainStory() {
         </Container>
       </section>
 
-      <section id="segmentos" aria-labelledby="segmentos-titulo">
+      <section
+        id="segmentos"
+        aria-labelledby="segmentos-titulo"
+        // A âncora para com o primeiro capítulo já na linha de leitura da cena.
+        className="max-lg:group-data-[mode=3d]/story:scroll-mt-[calc(50svh-9.5rem)] lg:group-data-[mode=3d]/story:-scroll-mt-[calc(15svh+5.5rem)]"
+      >
         <Container className="group-data-[mode=static]/story:py-16">
           <h2
             id="segmentos-titulo"
@@ -54,7 +59,7 @@ export function TerrainStory() {
                 data-story-step={segment.id}
                 className="group-data-[mode=3d]/story:flex group-data-[mode=3d]/story:min-h-[100svh] group-data-[mode=3d]/story:items-center group-data-[mode=3d]/story:py-16 lg:group-data-[mode=3d]/story:min-h-[130svh] lg:group-data-[mode=3d]/story:py-28"
               >
-                <div className="lg:group-data-[mode=3d]/story:w-[42%]">
+                <div data-story-panel className="lg:group-data-[mode=3d]/story:w-[40%]">
                   <ChapterPanel segment={segment} index={index} total={segments.length} />
                 </div>
               </article>
@@ -65,7 +70,7 @@ export function TerrainStory() {
 
       <div data-story-step="final">
         <Container className="flex flex-col justify-center pb-20 lg:group-data-[mode=3d]/story:min-h-svh">
-          <div className="lg:w-[42%]">
+          <div data-story-panel className="lg:w-[42%]">
             <Heading as="h3" size="lg">
               {story.closingTitle}
             </Heading>

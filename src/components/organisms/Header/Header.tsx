@@ -47,8 +47,9 @@ export function Header() {
           />
         </nav>
         <div className="flex items-center gap-2">
-          <Button variant="quote" size="sm" href="#simulador" className="hidden sm:inline-flex">
-            Solicitar orçamento
+          <Button variant="quote" size="sm" href="#simulador">
+            <span className="sm:hidden">Orçamento</span>
+            <span className="max-sm:hidden">Solicitar orçamento</span>
           </Button>
           <button
             type="button"

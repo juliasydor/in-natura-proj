@@ -1,0 +1,70 @@
+import { useFrame } from "@react-three/fiber";
+import { useRef, type RefObject } from "react";
+import { Vector3 } from "three";
+import type { LabelSpec } from "@/components/scene/lib/labels";
+import { storyProgress } from "@/lib/story";
+
+type Props = { labels: LabelSpec[]; elements: RefObject<(HTMLDivElement | null)[]> };
+
+type Placed = { left: number; right: number; top: number; bottom: number };
+
+const STEM = 30;
+const PILL = 30;
+const GAP = 5;
+const MAX_STEM = 150;
+const point = new Vector3();
+
+const collides = (a: Placed, b: Placed) =>
+  a.left < b.right + GAP &&
+  a.right > b.left - GAP &&
+  a.top < b.bottom + GAP &&
+  a.bottom > b.top - GAP;
+
+/** Leva cada etiqueta ao seu ponto do terreno e sobe as que se sobreporiam. */
+export function LabelProjector({ labels, elements }: Props) {
+  const stems = useRef<number[]>([]);
+  const widths = useRef<number[]>([]);
+
+  useFrame(({ camera, size }) => {
+    const t = storyProgress.current;
+    const placed: Placed[] = [];
+
+    const visible = labels
+      .map((label, index) => {
+        const element = elements.current[index];
+        const on = (t > label.from && t < label.to) || (label.inOverview && t > 0.965);
+        if (element && element.dataset.visible !== String(on)) element.dataset.visible = String(on);
+        point.set(...label.anchor).project(camera);
+        return {
+          index,
+          element,
+          on,
+          x: ((point.x + 1) / 2) * size.width,
+          y: ((1 - point.y) / 2) * size.height,
+        };
+      })
+      .filter((entry) => entry.element)
+      // De baixo para cima: quem está atrás é que sobe.
+      .sort((a, b) => b.y - a.y);
+
+    for (const { index, element, on, x, y } of visible) {
+      element!.style.translate = `${x}px ${y}px`;
+      if (!on) continue;
+      const width = (widths.current[index] ??= element!.firstElementChild!.clientWidth);
+      const at = (stem: number): Placed => ({
+        left: x - width / 2,
+        right: x + width / 2,
+        bottom: y - stem,
+        top: y - stem - PILL,
+      });
+      let goal = STEM;
+      while (goal < MAX_STEM && placed.some((other) => collides(at(goal), other))) goal += 6;
+      placed.push(at(goal));
+      const current = stems.current[index] ?? goal;
+      stems.current[index] = current + (goal - current) * 0.15;
+      element!.style.setProperty("--stem", `${stems.current[index].toFixed(1)}px`);
+    }
+  });
+
+  return null;
+}

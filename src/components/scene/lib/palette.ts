@@ -1,0 +1,23 @@
+/** Cores da cena, tiradas dos tokens de globals.css. */
+export const palette = {
+  grass: "#8fca72",
+  leaf: "#4f9a2f",
+  leafLight: "#6fb54f",
+  leafDark: "#2f641d",
+  trunk: "#6e4d36",
+  soil: "#8a6448",
+  soilDark: "#6e4d36",
+  rock: "#4a3527",
+  rockLight: "#7d6757",
+  water: "#5b8fd9",
+  waterLight: "#9dc0ee",
+  concrete: "#dfe4df",
+  asphalt: "#56625a",
+  white: "#f7f9f6",
+  steel: "#a9b5ad",
+  ink: "#24322a",
+  orange: "#f28c30",
+  orangeDark: "#db741a",
+  blue: "#3f6fb8",
+  glass: "#a9c6ee",
+} as const;
