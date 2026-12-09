@@ -1,6 +1,8 @@
 import { AboutSection } from "@/components/organisms/AboutSection";
 import { Footer } from "@/components/organisms/Footer";
 import { Header } from "@/components/organisms/Header";
+import { QuoteSimulator } from "@/components/organisms/QuoteSimulator";
+import { ServicesExplorer } from "@/components/organisms/ServicesExplorer";
 import { SmoothScroll } from "@/components/organisms/SmoothScroll";
 import { StatsBand } from "@/components/organisms/StatsBand";
 import { TerrainStory } from "@/components/organisms/TerrainStory";
@@ -20,6 +22,8 @@ export function LandingTemplate() {
         <TerrainStory />
         <StatsBand />
         <AboutSection />
+        <ServicesExplorer />
+        <QuoteSimulator />
       </main>
       <Footer />
       <WhatsAppFloat />

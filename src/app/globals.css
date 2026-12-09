@@ -82,6 +82,13 @@
   }
 }
 
+@keyframes surgir {
+  from {
+    opacity: 0;
+    translate: 12px 0;
+  }
+}
+
 /* Curvas de nível que se desenham ao entrar na tela. */
 .contour path {
   stroke-dasharray: 1;

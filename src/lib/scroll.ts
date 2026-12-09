@@ -2,6 +2,7 @@ import type Lenis from "lenis";
 
 let lenis: Lenis | null = null;
 
+/** Altura reservada ao menu fixo. Igual ao `scroll-padding-top` de globals.css. */
 export const HEADER_OFFSET = 88;
 
 export function registerLenis(instance: Lenis | null) {
@@ -10,15 +11,15 @@ export function registerLenis(instance: Lenis | null) {
 
 /** Rola até uma posição ou elemento, respeitando a rolagem suave e o movimento reduzido. */
 export function scrollToTarget(target: HTMLElement | number) {
-  const offset = typeof target === "number" ? 0 : -HEADER_OFFSET;
   if (lenis) {
-    lenis.scrollTo(target, { offset });
+    // O Lenis já desconta o `scroll-padding-top`.
+    lenis.scrollTo(target);
     return;
   }
   const top =
     typeof target === "number"
       ? target
-      : target.getBoundingClientRect().top + window.scrollY + offset;
+      : target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
 }

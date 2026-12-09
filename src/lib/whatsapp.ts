@@ -39,7 +39,8 @@ export function leadMessage(request: LeadRequest) {
     `Necessidade: ${needLabel(request)}`,
     request.city.trim() && `Local: ${request.city.trim()}`,
     deadline && `Prazo: ${deadline}`,
-    request.itemIds.length > 0 && `Serviços: ${request.itemIds.map(itemLabel).join(", ")}`,
+    request.itemIds.length > 0 &&
+      `Serviços:\n${request.itemIds.map((id) => `- ${itemLabel(id)}`).join("\n")}`,
   ]
     .filter(Boolean)
     .join("\n");
