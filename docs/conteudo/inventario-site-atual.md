@@ -389,3 +389,13 @@ Fotos relativas a `https://innaturasa.com.br`.
 - Tempo de mercado: o selo e o banner dizem "16 anos"; o briefing pede "Mais de 15 anos". A nova página usa os números do briefing.
 - O arquivo do case COPEL se chama `utfpr.jpg`, mas a foto está certa: mostra uma subestação e um colete da In Natura.
 - Grafia "Infra-estrutura" no menu e na visão; a nova página usa "Infraestrutura" nos títulos (o texto da visão fica como está).
+
+## Revisão de texto feita na nova página
+
+O sentido não mudou; só foram corrigidos erros de digitação e grafia do site atual:
+
+- "dever estar" → "deve estar"; "ameniza-los" → "amenizá-los"; "cumprindo restritamente" → "cumprindo estritamente"
+- "um dos principais aeroporto" → "aeroportos"; "efluente líquidos" → "efluentes líquidos"; "amostram in situ" → "amostragem in situ"; "pluma de dispersos atmosférica" → "pluma de dispersão atmosférica"
+- "Infra-estrutura" → "Infraestrutura"; "sócio-ambiental" → "socioambiental"; "Sub Estação" → "Subestação"; "Visita a Nuseed" → "Visita à Nuseed"; "Acreuna" → "Acreúna"
+- "Bacharel em Direito" → "Direito" (as outras 15 especialidades são áreas, não títulos)
+- Separadores " – " em nomes com sigla viraram parênteses ou vírgula
