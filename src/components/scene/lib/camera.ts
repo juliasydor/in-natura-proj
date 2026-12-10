@@ -36,10 +36,11 @@ const path: Key[] = [
 /** Altura do menu fixo, que cobre o topo da cena. */
 export const HEADER = 72;
 
-/** Fração da largura à direita da coluna de texto (medidas do `Container`). */
+/** Fração da largura à direita da coluna de texto (medidas do `Container` e de `--gutter`). */
 export function freeWidth(width: number) {
-  const container = Math.min(width, 1376);
-  const textEnd = (width - container) / 2 + 48 + (container - 96) * 0.47;
+  const container = Math.min(width, 2560);
+  const gutter = Math.max(48, width * 0.04);
+  const textEnd = (width - container) / 2 + gutter + (container - 2 * gutter) * 0.47;
   return Math.min(0.58, 1 - (textEnd + 24) / width);
 }
 

@@ -25,7 +25,8 @@
 
   --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  --text-hero: clamp(2.35rem, min(0.3rem + 5.25vw, 9.2svh), 5rem);
+  /* Passa de 5rem só em janelas muito largas, onde a coluna de texto também cresce. */
+  --text-hero: clamp(2.35rem, min(0.3rem + 5.25vw, 9.2svh), clamp(5rem, 4.1vw, 6.5rem));
   --text-hero--line-height: 1;
   --text-hero--letter-spacing: -0.035em;
   /* Textos de leitura: crescem com a tela (celular → monitor grande). */
@@ -65,6 +66,16 @@
   /* Verde no claro; fundos escuros trocam para laranja. Laranja no branco não dá contraste. */
   :root {
     --focus-ring: var(--color-green-900);
+
+    /* Margem lateral de todas as seções. Repetida em `scene/lib/camera.ts`. */
+    --gutter: 1.25rem;
+
+    @media (width >= 40rem) {
+      --gutter: 2rem;
+    }
+    @media (width >= 64rem) {
+      --gutter: max(3rem, 4vw);
+    }
   }
 
   :focus-visible {

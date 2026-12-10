@@ -115,7 +115,7 @@ export function Scroller({ label, header, children, listClassName, buttonClassNa
         onDragStart={(event) => event.preventDefault()}
         className={cn(
           "no-scrollbar flex cursor-grab snap-x snap-proximity overflow-x-auto select-none active:cursor-grabbing",
-          "-ml-5 scroll-px-5 px-5 sm:-ml-8 sm:scroll-px-8 sm:px-8 lg:-ml-12 lg:scroll-px-12 lg:px-12",
+          "-ml-(--gutter) scroll-px-(--gutter) px-(--gutter)",
           // À direita, vai até a borda da janela.
           "-mr-[calc((100vw-100%)/2)]",
           listClassName,

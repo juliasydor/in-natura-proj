@@ -18,7 +18,7 @@ export function HeroMosaic({ className }: Props) {
   return (
     <div
       className={cn(
-        "grid h-[clamp(11.5rem,30svh,17.5rem)] grid-cols-4 grid-rows-3 gap-2 max-sm:-mr-5 sm:h-[24rem] sm:gap-3",
+        "grid h-[clamp(11.5rem,30svh,17.5rem)] grid-cols-4 grid-rows-3 gap-2 max-sm:-mr-(--gutter) sm:h-[24rem] sm:gap-3",
         className,
       )}
     >

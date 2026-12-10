@@ -16,7 +16,7 @@ export function PostCard({ title, date, category, excerpt, image, url }: Post) {
           width={1200}
           height={1200}
           sizes="(min-width: 768px) 46vw, 100vw"
-          className="aspect-square w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.02] md:aspect-[5/4]"
+          className="aspect-square max-h-[40rem] w-full object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.02] md:aspect-[5/4]"
         />
       </div>
       <div>

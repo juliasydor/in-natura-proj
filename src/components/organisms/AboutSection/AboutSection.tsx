@@ -48,22 +48,24 @@ export function AboutSection() {
           <PrincipleCard title="Missão" text={about.mission} />
           <PrincipleCard title="Visão" text={about.vision} />
         </Reveal>
+      </Container>
 
-        <div className="mt-24 grid gap-10 lg:grid-cols-[1fr_2.4fr]">
-          <Heading as="h3" size="lg">
-            {headings.values.title}
-          </Heading>
-          <ul className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
+      <div className="mt-20 bg-orange-100/50 py-16 sm:mt-24 sm:py-24">
+        <Container>
+          <Heading as="h3">{headings.values.title}</Heading>
+          <ul className="mt-9 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {about.values.map((value, index) => (
-              <Reveal as="li" key={value.id} delay={(index % 2) * 0.06}>
+              <Reveal as="li" key={value.id} delay={(index % 3) * 0.06}>
                 <ValueCard {...value} />
               </Reveal>
             ))}
           </ul>
-        </div>
+        </Container>
+      </div>
 
-        {/* Mesma grade dos valores: o título alinha com o de cima, e as faixas, com a lista. */}
-        <div className="mt-24 grid gap-8 lg:grid-cols-[1fr_2.4fr] lg:items-center lg:gap-10">
+      <Container>
+        {/* Mesma grade dos valores: as faixas começam junto com o segundo cartão. */}
+        <div className="mt-24 grid gap-8 lg:grid-cols-3 lg:items-center lg:gap-4">
           <div>
             <Heading as="h3" size="lg">
               {headings.specialties.title}
@@ -73,7 +75,7 @@ export function AboutSection() {
             </Text>
           </div>
           {/* Vai até a borda da janela: dos dois lados no celular, só à direita no desktop. */}
-          <div className="flex min-w-0 flex-col gap-5 motion-safe:max-lg:-mx-5 motion-safe:sm:max-lg:-mx-8 motion-safe:lg:mr-[calc(-1*max(3rem,50vw-40rem))] lg:gap-7">
+          <div className="flex min-w-0 flex-col gap-5 motion-safe:max-lg:-mx-(--gutter) motion-safe:lg:mr-[calc(-1*var(--gutter)-max(0px,50vw-80rem))] lg:col-span-2 lg:gap-7">
             {specialtyRows.map((row, index) => (
               <Marquee
                 key={row[0]}

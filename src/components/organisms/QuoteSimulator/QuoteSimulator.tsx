@@ -121,7 +121,7 @@ export function QuoteSimulator() {
           <div className="order-1 flex items-center justify-center bg-green-50 px-6 py-5 lg:order-2 lg:py-12">
             <MiniDiorama
               active={segment}
-              className="max-h-40 w-full lg:sticky lg:top-28 lg:max-h-none"
+              className="max-h-40 w-full lg:sticky lg:top-28 lg:max-h-none lg:max-w-[32rem]"
             />
           </div>
         </div>
