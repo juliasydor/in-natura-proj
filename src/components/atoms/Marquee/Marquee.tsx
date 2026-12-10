@@ -18,7 +18,7 @@ type Props = {
  */
 export function Marquee({ children, label, duration = 40, reverse, copies = 2, className }: Props) {
   const list =
-    "flex shrink-0 items-center motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-6";
+    "flex shrink-0 items-center motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-6";
   return (
     <div
       className={cn(

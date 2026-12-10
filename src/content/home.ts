@@ -29,7 +29,7 @@ export const headings = {
   },
   about: { title: "O elo entre o cliente, o órgão ambiental e a sociedade" },
   values: { title: "Nossos valores" },
-  specialties: { title: "Uma equipe multidisciplinar, 16 especialidades" },
+  specialties: { title: "Uma equipe multidisciplinar", text: "16 especialidades no mesmo time" },
   team: { title: "Time In Natura" },
   services: {
     title: "Serviços para cada etapa do seu projeto",
